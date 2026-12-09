@@ -57,6 +57,20 @@ input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);ou
 .row .btn{width:auto;padding:12px 18px}
 #toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:20;max-width:90%;text-align:center;background:var(--ink);color:var(--bg);font-weight:600;padding:8px 16px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
 #toast.show{opacity:1}
+.cam{position:fixed;inset:0;z-index:30;background:#000;display:none}
+.cam.open{display:block}
+#rev{z-index:31}
+.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#rev video{object-fit:contain}
+.camtop,.cambar{position:absolute;left:0;right:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px}
+.camtop{top:0;padding-top:calc(12px + env(safe-area-inset-top))}
+.cambar{bottom:0;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.cround{width:48px;height:48px;border-radius:50%;background:rgba(0,0,0,.55);font-size:22px;display:grid;place-items:center;overflow:hidden;cursor:pointer}
+#camTime{background:rgba(0,0,0,.55);padding:2px 12px;border-radius:999px;font-weight:700}
+.shut{width:78px;height:78px;border-radius:50%;background:#fff;border:6px solid var(--gold)}
+.shut.rec{background:var(--pink);border-color:#fff}
+#camMsg{position:absolute;inset:0;z-index:1;display:grid;place-items:center;text-align:center;padding:30px;color:var(--muted)}
+.cambar .btn{flex:1}
 @media (min-width:600px){#app{max-width:440px;margin:0 auto}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -88,11 +102,27 @@ input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);ou
 
 <div id="upl" class="panel"><div class="card">
   <header><h1>नया वीडियो</h1><button data-close aria-label="बंद करें">×</button></header>
+  <button class="btn" id="camOpen">कैमरा से रिकॉर्ड करें</button>
   <input id="file" type="file" accept="video/*">
+  <p id="picked" class="muted"></p>
   <textarea id="cap" rows="2" maxlength="200" placeholder="वीडियो के बारे में कुछ लिखें"></textarea>
   <button class="btn" id="upBtn">वीडियो डालें</button>
 </div></div>
 
+<div id="cam" class="cam">
+  <video id="camVid" autoplay muted playsinline></video>
+  <div id="camMsg" class="hide">कैमरा नहीं खुला।<br>ब्राउज़र में Camera और Microphone की अनुमति दें, या गैलरी से वीडियो चुनें।</div>
+  <div class="camtop"><button class="cround" id="camClose" aria-label="बंद करें">×</button><span id="camTime">00:00</span><button class="cround" id="camFlip" aria-label="कैमरा बदलें">⇄</button></div>
+  <div class="cambar">
+    <label class="cround" aria-label="गैलरी से चुनें">▣<input id="camFile" type="file" accept="video/*" hidden></label>
+    <button class="shut" id="camShut" aria-label="रिकॉर्ड करें"></button>
+    <span class="cround" style="visibility:hidden"></span>
+  </div>
+</div>
+<div id="rev" class="cam">
+  <video id="revVid" controls playsinline loop></video>
+  <div class="cambar"><button class="btn" id="revRetake" style="background:var(--panel);color:var(--ink)">दोबारा बनाएँ</button><button class="btn" id="revNext">आगे बढ़ें</button></div>
+</div>
 <div id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -100,7 +130,7 @@ input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);ou
 const sb = supabase.createClient('https://xhfaykrvcihzrgtemosj.supabase.co', 'sb_publishable_zuVCfO1BySTy1OoBangu_g_seTabFEH');
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let me = null, muted = true, mode = 'login', curVid = null, shownUid = null, tt;
+let me = null, muted = true, mode = 'login', curVid = null, shownUid = null, tt, lastTap = 0;
 
 const ICON = {
   heart: '<svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>',
@@ -189,6 +219,9 @@ $('feed').addEventListener('click', e => {
   if (cm) return openComments(cm.dataset.id);
   if (sn) return toggleSound();
   const it = e.target.closest('.item'), v = it && it.querySelector('video');
+  const now = Date.now();
+  if (v && now - lastTap < 300) { lastTap = 0; it.querySelector('.like:not(.on)')?.click(); return; }
+  lastTap = now;
   if (v) { if (v.paused) { v.play(); it.classList.remove('paused'); } else { v.pause(); it.classList.add('paused'); } }
 });
 
@@ -230,7 +263,7 @@ $('cSend').onclick = async () => {
 /* ---------- वीडियो डालें ---------- */
 $('add').onclick = () => $('upl').classList.add('open');
 $('upBtn').onclick = async () => {
-  const f = $('file').files[0];
+  const f = picked;
   if (!f) return toast('पहले वीडियो चुनें');
   if (!f.type.startsWith('video/')) return toast('सिर्फ़ वीडियो फ़ाइल चुनें');
   if (f.size > 50 * 1024 * 1024) return toast('वीडियो 50 MB से छोटा रखें');
@@ -238,15 +271,96 @@ $('upBtn').onclick = async () => {
   try {
     const ext = (f.name.split('.').pop() || 'mp4').toLowerCase().replace(/[^a-z0-9]/g, '') || 'mp4';
     const path = `${me.id}/${Date.now()}.${ext}`;
-    const up = await sb.storage.from('videos').upload(path, f, { contentType: f.type });
+    const up = await sb.storage.from('videos').upload(path, f, { contentType: f.type.split(';')[0] });
     if (up.error) throw up.error;
     const { data } = sb.storage.from('videos').getPublicUrl(path);
     const ins = await sb.from('videos').insert({ user_id: me.id, video_url: data.publicUrl, caption: $('cap').value.trim() });
     if (ins.error) throw ins.error;
-    $('file').value = ''; $('cap').value = ''; $('upl').classList.remove('open');
+    $('file').value = ''; $('cap').value = ''; picked = null; $('picked').textContent = '';
+    $('upl').classList.remove('open');
     toast('वीडियो डल गया'); loadFeed();
   } catch (err) { toast(nice(err.message || 'कुछ गड़बड़ हुई, फिर कोशिश करें')); }
   b.disabled = false; b.textContent = 'वीडियो डालें';
+};
+
+/* ---------- कैमरा (PlayMax Camera Studio से) ---------- */
+let camStream = null, camFacing = 'user', camRec = null, camChunks = [], camTick = null, picked = null, revUrl = null;
+const resumeVisible = () => document.querySelectorAll('.item').forEach(it => {
+  const r = it.getBoundingClientRect();
+  if (r.top >= -10 && r.top < innerHeight / 2) it.querySelector('video').play().catch(() => {});
+});
+async function camStart() {
+  if (!navigator.mediaDevices?.getUserMedia) { $('camMsg').classList.remove('hide'); return; }
+  camStop();
+  try {
+    try { camStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: { facingMode: camFacing, width: { ideal: 1080 }, height: { ideal: 1920 } } }); }
+    catch (e) { camStream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: camFacing } }); }
+    const v = $('camVid'); v.srcObject = camStream;
+    v.style.transform = camFacing === 'user' ? 'scaleX(-1)' : 'none';
+    await v.play().catch(() => {});
+    $('camMsg').classList.add('hide');
+  } catch (e) { $('camMsg').classList.remove('hide'); toast('कैमरा नहीं खुला, अनुमति जाँचें'); }
+}
+function camStop() {
+  camStream?.getTracks().forEach(t => t.stop()); camStream = null;
+  $('camVid').srcObject = null;
+}
+function camClose() {
+  if (camRec?.state === 'recording') { camRec.onstop = null; camRec.stop(); }
+  clearInterval(camTick); $('camShut').classList.remove('rec'); $('camTime').textContent = '00:00';
+  camStop(); $('cam').classList.remove('open'); resumeVisible();
+}
+$('camOpen').onclick = () => {
+  $('upl').classList.remove('open');
+  document.querySelectorAll('.item video').forEach(v => v.pause());
+  $('cam').classList.add('open'); camStart();
+};
+$('camClose').onclick = camClose;
+$('camFlip').onclick = () => {
+  if (camRec?.state === 'recording') return toast('रिकॉर्डिंग के बीच कैमरा नहीं बदल सकते');
+  camFacing = camFacing === 'user' ? 'environment' : 'user'; camStart();
+};
+$('camShut').onclick = () => {
+  if (camRec?.state === 'recording') { camRec.stop(); return; }
+  if (!camStream || !window.MediaRecorder) return toast('यहाँ रिकॉर्डिंग नहीं हो सकती, गैलरी से वीडियो चुनें');
+  const mime = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4'].find(t => MediaRecorder.isTypeSupported(t)) || '';
+  camChunks = [];
+  camRec = new MediaRecorder(camStream, mime ? { mimeType: mime } : undefined);
+  camRec.ondataavailable = e => { if (e.data && e.data.size) camChunks.push(e.data); };
+  camRec.onstop = () => {
+    clearInterval(camTick); $('camShut').classList.remove('rec'); $('camTime').textContent = '00:00';
+    const type = (camRec.mimeType || 'video/webm').split(';')[0], blob = new Blob(camChunks, { type });
+    if (blob.size) review(new File([blob], 'stargali-' + Date.now() + (type.includes('mp4') ? '.mp4' : '.webm'), { type }));
+  };
+  camRec.start(250); $('camShut').classList.add('rec');
+  const t0 = Date.now();
+  camTick = setInterval(() => {
+    const s = Math.floor((Date.now() - t0) / 1000);
+    $('camTime').textContent = '00:' + String(s).padStart(2, '0');
+    if (s >= 60 && camRec.state === 'recording') camRec.stop();
+  }, 250);
+};
+$('camFile').onchange = e => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (f && f.type.startsWith('video/')) review(f); else if (f) toast('सिर्फ़ वीडियो फ़ाइल चुनें');
+};
+function review(f) {
+  picked = f;
+  if (revUrl) URL.revokeObjectURL(revUrl);
+  revUrl = URL.createObjectURL(f);
+  const v = $('revVid'); v.src = revUrl; v.play().catch(() => {});
+  $('rev').classList.add('open');
+}
+function revClose() { $('revVid').pause(); $('rev').classList.remove('open'); }
+$('revRetake').onclick = () => { picked = null; revClose(); };
+$('revNext').onclick = () => {
+  revClose(); camClose();
+  $('picked').textContent = 'चुना गया वीडियो: ' + picked.name;
+  $('upl').classList.add('open');
+};
+$('file').onchange = () => {
+  picked = $('file').files[0] || null;
+  $('picked').textContent = picked ? 'चुना गया वीडियो: ' + picked.name : '';
 };
 
 document.querySelectorAll('.panel').forEach(p => {
