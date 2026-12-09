@@ -159,7 +159,7 @@ async function loadFeed() {
   const feed = $('feed');
   feed.innerHTML = '<div class="empty">लोड हो रहा है…</div>';
   const { data: vids, error } = await sb.from('videos')
-    .select('id,video_url,caption,user_id,profiles(username)')
+    .select('id,video_url,caption,user_id,profiles!videos_user_id_fkey(username)')
     .order('created_at', { ascending: false }).limit(30);
   if (error) { feed.innerHTML = `<div class="empty">${esc(error.message)}</div>`; return; }
   if (!vids.length) { feed.innerHTML = '<div class="empty">अभी कोई वीडियो नहीं है।<br>नीचे + दबाकर पहला वीडियो डालें।</div>'; return; }
@@ -213,7 +213,7 @@ async function openComments(id) {
   curVid = id; $('sheet').classList.add('open');
   $('cList').innerHTML = '<p class="muted">लोड हो रहा है…</p>';
   const { data, error } = await sb.from('comments')
-    .select('body,profiles(username)').eq('video_id', id)
+    .select('body,profiles!comments_user_id_fkey(username)').eq('video_id', id)
     .order('created_at', { ascending: false }).limit(100);
   if (error) { $('cList').innerHTML = `<p class="muted">${esc(error.message)}</p>`; return; }
   $('cList').innerHTML = data.map(c => `<div class="cm"><b>@${esc(c.profiles?.username || 'star')}</b> ${esc(c.body)}</div>`).join('')
