@@ -83,6 +83,22 @@ input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);ou
 .ptabs button{flex:1;padding:8px 0;display:flex;justify-content:center;align-items:center;gap:6px;color:var(--muted);font-weight:700}
 .ptabs button.cur{color:var(--ink);border-bottom:3px solid var(--gold)}
 .ptabs svg{width:20px;height:20px;fill:currentColor}
+/* प्रोफ़ाइल एडिट और क्रॉप */
+#edp .card{max-height:92dvh}
+.avwrap{position:relative;width:88px;height:88px;align-self:center}
+.av.big{width:88px;height:88px;font-size:36px}
+.cbadge{position:absolute;right:-4px;bottom:-4px;width:34px;height:34px;border-radius:50%;background:var(--gold);border:2px solid var(--panel);display:grid;place-items:center;cursor:pointer}
+.cbadge svg{width:18px;height:18px;fill:var(--bg)}
+.chips{display:flex;gap:8px;margin-top:6px}
+.chips button{flex:1;padding:8px 0;border-radius:12px;border:1.5px solid var(--line);font-weight:700}
+.chips button.cur{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+input[type=date]{color-scheme:dark}
+.lk{color:var(--gold);font-weight:700;text-decoration:none}
+.crp{position:fixed;inset:0;z-index:35;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px}
+.crp.open{display:flex}
+#crBox{position:relative;width:min(86vw,340px);aspect-ratio:1;overflow:hidden;border-radius:50%;background:#111;touch-action:none;outline:2px solid var(--gold)}
+#crImg{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;pointer-events:none}
+.crp input[type=range]{width:min(86vw,340px);padding:0;border:0;background:none;accent-color:var(--gold)}
 /* कैमरा स्टूडियो */
 .cam{position:fixed;inset:0;z-index:30;background:#050506;display:none;flex-direction:column;padding:calc(8px + env(safe-area-inset-top)) 10px calc(6px + env(safe-area-inset-bottom))}
 .cam.open{display:flex}
@@ -122,7 +138,7 @@ input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);ou
   <p id="msg"></p>
   <button class="btn" id="aBtn"></button>
   <button class="link" id="aSw"></button>
-  <small class="tag" style="opacity:.7">v7</small>
+  <small class="tag" style="opacity:.7">v8</small>
 </div>
 
 <div id="app" class="hide">
@@ -152,11 +168,25 @@ input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);ou
 
 <div id="edp" class="panel"><div class="card">
   <header><h1>प्रोफ़ाइल एडिट करें</h1><button data-close aria-label="बंद करें">×</button></header>
-  <div style="display:flex;align-items:center;gap:14px"><div class="av" id="eAv"></div><label class="link" style="padding:0">फोटो बदलें<input id="eFile" type="file" accept="image/*" hidden></label></div>
+  <div class="avwrap"><div class="av big" id="eAv"></div>
+    <label class="cbadge" aria-label="फोटो बदलें"><svg viewBox="0 0 24 24"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg><input id="eFile" type="file" accept="image/*" hidden></label></div>
+  <input id="eFull" maxlength="40" placeholder="पूरा नाम">
   <input id="eName" maxlength="20" placeholder="यूज़रनेम" autocapitalize="none">
-  <textarea id="eBio" rows="3" maxlength="150" placeholder="अपने बारे में लिखें"></textarea>
+  <textarea id="eBio" rows="2" maxlength="150" placeholder="अपने बारे में लिखें"></textarea>
+  <button class="link" id="eLinkBtn" style="text-align:left;padding:0">+ लिंक जोड़ें</button>
+  <div id="eLinkBox" class="hide"><input id="eLT" maxlength="30" placeholder="लिंक का टाइटल"><input id="eLU" type="url" inputmode="url" placeholder="लिंक (https://…)" style="margin-top:8px"></div>
+  <label class="muted" style="display:block">जन्मतिथि<input id="eDob" type="date" style="margin-top:4px"></label>
+  <div><span class="muted">लिंग</span><div class="chips" id="eGen"><button data-g="male">Male</button><button data-g="female">Female</button><button data-g="any">Any</button></div></div>
   <button class="btn" id="eSave">सेव करें</button>
 </div></div>
+
+<div id="crp" class="crp">
+  <h1>फोटो क्रॉप करें</h1>
+  <div id="crBox"><img id="crImg" alt=""></div>
+  <input id="crZoom" type="range" min="1" max="4" step="0.01" value="1" aria-label="ज़ूम">
+  <p class="muted">उँगली से सरकाएँ, दो उँगलियों से ज़ूम करें</p>
+  <div class="row" style="width:min(86vw,340px)"><button class="btn" id="crNo" style="flex:1;background:var(--panel);color:var(--ink)">रद्द करें</button><button class="btn" id="crOk" style="flex:1">हो गया</button></div>
+</div>
 
 <div id="mng" class="panel"><div class="card">
   <header><h1>वीडियो मैनेज करें</h1><button data-close aria-label="बंद करें">×</button></header>
@@ -603,11 +633,13 @@ $('upBtn').onclick = async () => {
 };
 
 /* ---------- नीचे का मेन्यू: होम / खोज / Saved / प्रोफ़ाइल ---------- */
-let tab = 'home', myName = '', myBio = '', myAvatar = '', viewerFrom = 'home', srchT, profUid = null, profName = '';
+let tab = 'home', myName = '', myBio = '', myAvatar = '', viewerFrom = 'home', srchT, profUid = null, profName = '', myFull = '', myLT = '', myLU = '';
+const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
 const setAv = (el, url, name) => { el.innerHTML = url ? `<img src="${esc(url)}" alt="">` : esc((name?.[0] || '★').toUpperCase()); };
 const paintMe = () => setAv($('navMe'), myAvatar, myName);
 async function loadMe() {
-  const { data } = await sb.from('profiles').select('username,avatar_url,bio').eq('id', me.id).maybeSingle();
+  const { data } = await sb.from('profiles').select('username,full_name,avatar_url,bio,link_title,link_url').eq('id', me.id).maybeSingle();
+  myFull = data?.full_name || ''; myLT = data?.link_title || ''; myLU = data?.link_url || '';
   myName = data?.username || ''; myAvatar = data?.avatar_url || ''; myBio = data?.bio || ''; paintMe();
 }
 function goTab(t) {
@@ -686,7 +718,7 @@ async function renderProfile(uid = me.id) {
   const own = uid === me.id; profUid = uid;
   const cnt = (t, col) => sb.from(t).select(col, { count: 'exact', head: true });
   const [pr, np, fr, fg, mf] = await Promise.all([
-    sb.from('profiles').select('id,username,avatar_url,bio').eq('id', uid).maybeSingle(),
+    sb.from('profiles').select('id,username,full_name,avatar_url,bio,link_title,link_url').eq('id', uid).maybeSingle(),
     cnt('videos', 'id').eq('user_id', uid),
     cnt('follows', 'follower_id').eq('following_id', uid),
     cnt('follows', 'following_id').eq('follower_id', uid),
@@ -696,8 +728,9 @@ async function renderProfile(uid = me.id) {
   if (!p) { pg.innerHTML = '<p class="muted">प्रोफ़ाइल नहीं मिली</p>'; return; }
   profName = p.username; myF = new Set((mf.data || []).map(x => x.following_id));
   const f = myF.has(uid);
-  pg.innerHTML = `<div class="ph"><div class="av" id="pAv"></div><b style="font-size:20px">@${esc(p.username)}</b></div>
-    ${p.bio ? `<p style="margin:-4px 0 12px">${esc(p.bio)}</p>` : ''}
+  pg.innerHTML = `<div class="ph"><div class="av" id="pAv"></div><div><b style="font-size:20px">@${esc(p.username)}</b>${p.full_name ? `<br><small class="muted">${esc(p.full_name)}</small>` : ''}</div></div>
+    ${p.bio ? `<p style="margin:-4px 0 8px">${esc(p.bio)}</p>` : ''}
+    ${safeUrl(p.link_url) ? `<p style="margin:0 0 12px"><a class="lk" href="${esc(p.link_url)}" target="_blank" rel="noopener noreferrer nofollow">🔗 ${esc(p.link_title || p.link_url)}</a></p>` : ''}
     <div class="st"><div><b>${np.count || 0}</b><small>Posts</small></div><div><b>${fr.count || 0}</b><small>Followers</small></div><div><b>${fg.count || 0}</b><small>Following</small></div></div>
     ${own ? '<div class="dash" id="dash"><small>लोड हो रहा है…</small></div>' : ''}
     <div class="pbtns">${own
@@ -707,7 +740,7 @@ async function renderProfile(uid = me.id) {
     <div class="grid" id="pGrid"></div>
     ${own ? '<button class="link" data-a="logout" style="display:block;margin:18px auto 0">बाहर निकलें (Logout)</button>' : ''}`;
   setAv($('pAv'), p.avatar_url, p.username);
-  if (own) { myName = p.username; myBio = p.bio || ''; myAvatar = p.avatar_url || ''; paintMe(); loadDash(); }
+  if (own) { myName = p.username; myFull = p.full_name || ''; myLT = p.link_title || ''; myLU = p.link_url || ''; myBio = p.bio || ''; myAvatar = p.avatar_url || ''; paintMe(); loadDash(); }
   showPT('mine', uid);
 }
 async function showPT(which, uid) {
@@ -746,24 +779,91 @@ async function shareProfile(name) {
   catch (e) { if (e.name !== 'AbortError') toast('शेयर नहीं हो पाया'); }
 }
 /* प्रोफ़ाइल एडिट */
-let eBlob = null;
-function openEdit() {
+let eBlob = null, eGender = '';
+const paintGender = () => document.querySelectorAll('#eGen button').forEach(b => b.classList.toggle('cur', b.dataset.g === eGender));
+async function openEdit() {
   eBlob = null; setAv($('eAv'), myAvatar, myName);
-  $('eName').value = myName; $('eBio').value = myBio; $('edp').classList.add('open');
+  $('eFull').value = myFull; $('eName').value = myName; $('eBio').value = myBio;
+  $('eLT').value = myLT; $('eLU').value = myLU;
+  const hasL = !!(myLT || myLU);
+  $('eLinkBox').classList.toggle('hide', !hasL); $('eLinkBtn').textContent = hasL ? 'लिंक बदलें या हटाएँ' : '+ लिंक जोड़ें';
+  $('eDob').value = ''; eGender = ''; paintGender();
+  $('edp').classList.add('open');
+  const { data } = await sb.from('profile_private').select('dob,gender').eq('user_id', me.id).maybeSingle();
+  if (data && $('edp').classList.contains('open')) { $('eDob').value = data.dob || ''; eGender = data.gender || ''; paintGender(); }
 }
-$('eFile').onchange = async e => {
-  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-  try {
-    const bmp = await createImageBitmap(f), n = Math.min(bmp.width, bmp.height), c = document.createElement('canvas');
-    c.width = c.height = 256;
-    c.getContext('2d').drawImage(bmp, (bmp.width - n) / 2, (bmp.height - n) / 2, n, n, 0, 0, 256, 256);
-    eBlob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
-    $('eAv').innerHTML = `<img src="${URL.createObjectURL(eBlob)}" alt="">`;
-  } catch (err) { toast('फोटो नहीं खुली, दूसरी चुनें'); }
+$('eGen').onclick = e => { const b = e.target.closest('button'); if (!b) return; eGender = eGender === b.dataset.g ? '' : b.dataset.g; paintGender(); };
+$('eLinkBtn').onclick = () => $('eLinkBox').classList.toggle('hide');
+
+/* फोटो क्रॉप */
+const cr = { img: null, w: 0, h: 0, s: 1, min: 1, x: 0, y: 0, box: 0 }, pts = new Map();
+function crApply() {
+  cr.s = Math.min(Math.max(cr.s, cr.min), cr.min * 4);
+  cr.x = Math.min(0, Math.max(cr.box - cr.w * cr.s, cr.x));
+  cr.y = Math.min(0, Math.max(cr.box - cr.h * cr.s, cr.y));
+  $('crImg').style.transform = `translate(${cr.x}px,${cr.y}px) scale(${cr.s})`;
+  $('crZoom').value = cr.s / cr.min;
+}
+function crZoomTo(ns) {
+  const c = cr.box / 2, cx = (c - cr.x) / cr.s, cy = (c - cr.y) / cr.s;
+  cr.s = Math.min(Math.max(ns, cr.min), cr.min * 4); cr.x = c - cx * cr.s; cr.y = c - cy * cr.s; crApply();
+}
+function openCrop(img) {
+  $('crp').classList.add('open');
+  const bw = $('crBox').clientWidth;
+  Object.assign(cr, { img, w: img.naturalWidth, h: img.naturalHeight, box: bw });
+  cr.min = bw / Math.min(cr.w, cr.h); cr.s = cr.min;
+  cr.x = (bw - cr.w * cr.s) / 2; cr.y = (bw - cr.h * cr.s) / 2;
+  const im = $('crImg'); im.src = img.src; im.style.width = cr.w + 'px'; im.style.height = cr.h + 'px';
+  crApply();
+}
+function closeCrop() { $('crp').classList.remove('open'); }
+$('crNo').onclick = closeCrop;
+$('crZoom').oninput = e => crZoomTo(cr.min * +e.target.value);
+$('crOk').onclick = () => {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  c.getContext('2d').drawImage(cr.img, -cr.x / cr.s, -cr.y / cr.s, cr.box / cr.s, cr.box / cr.s, 0, 0, 256, 256);
+  c.toBlob(b => {
+    if (!b) return toast('फोटो नहीं बन पाई');
+    eBlob = b; $('eAv').innerHTML = `<img src="${URL.createObjectURL(b)}" alt="">`; closeCrop();
+  }, 'image/jpeg', 0.88);
 };
+const cb = $('crBox');
+cb.onpointerdown = e => { cb.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); };
+cb.onpointermove = e => {
+  const prev = pts.get(e.pointerId); if (!prev) return;
+  const cur = { x: e.clientX, y: e.clientY };
+  if (pts.size === 1) { cr.x += cur.x - prev.x; cr.y += cur.y - prev.y; pts.set(e.pointerId, cur); crApply(); }
+  else if (pts.size === 2) {
+    const other = [...pts.entries()].find(([id]) => id !== e.pointerId)[1];
+    const d0 = Math.hypot(prev.x - other.x, prev.y - other.y), d1 = Math.hypot(cur.x - other.x, cur.y - other.y);
+    pts.set(e.pointerId, cur); if (d0 > 0) crZoomTo(cr.s * d1 / d0);
+  }
+};
+cb.onpointerup = cb.onpointercancel = e => pts.delete(e.pointerId);
+$('eFile').onchange = e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  if (!f.type.startsWith('image/')) return toast('सिर्फ़ फोटो चुनें');
+  const img = new Image();
+  img.onload = () => openCrop(img);
+  img.onerror = () => toast('फोटो नहीं खुली, दूसरी चुनें');
+  img.src = URL.createObjectURL(f);
+};
+
 $('eSave').onclick = async () => {
-  const name = $('eName').value.trim().toLowerCase(), bio = $('eBio').value.trim();
+  const full = $('eFull').value.trim(), name = $('eName').value.trim().toLowerCase(), bio = $('eBio').value.trim();
   if (!/^[a-z0-9_.]{3,20}$/.test(name)) return toast('यूज़रनेम 3–20 अक्षर का हो: a-z, 0-9, _ या .');
+  let lt = $('eLT').value.trim(), lu = $('eLU').value.trim();
+  if (lu) {
+    if (!/^https?:\/\//i.test(lu)) lu = 'https://' + lu;
+    try {
+      const u = new URL(lu);
+      if (!/^https?:$/.test(u.protocol) || !u.hostname.includes('.')) throw 0;
+      if (!lt) lt = u.hostname.replace(/^www\./, '');
+    } catch (e) { return toast('सही लिंक डालें, जैसे example.com'); }
+  } else lt = '';
+  const dob = $('eDob').value;
+  if (dob && (dob > new Date().toISOString().slice(0, 10) || dob < '1900-01-01')) return toast('सही जन्मतिथि चुनें');
   const b = $('eSave'); b.disabled = true;
   try {
     let avatar = myAvatar;
@@ -773,17 +873,19 @@ $('eSave').onclick = async () => {
       if (up.error) throw up.error;
       avatar = sb.storage.from('videos').getPublicUrl(path).data.publicUrl;
     }
-    const { error } = await sb.from('profiles').update({ username: name, bio, avatar_url: avatar }).eq('id', me.id);
+    const { error } = await sb.from('profiles').update({ username: name, full_name: full || null, bio, avatar_url: avatar, link_title: lt || null, link_url: lu || null }).eq('id', me.id);
     if (error) throw (error.code === '23505' ? new Error('यह यूज़रनेम पहले से किसी का है') : error);
-    myName = name; myBio = bio; myAvatar = avatar; paintMe();
+    const pv = await sb.from('profile_private').upsert({ user_id: me.id, dob: dob || null, gender: eGender || null });
+    if (pv.error) throw pv.error;
+    myName = name; myFull = full; myBio = bio; myAvatar = avatar; myLT = lt; myLU = lu; paintMe();
     $('edp').classList.remove('open'); toast('प्रोफ़ाइल सेव हो गई'); if (tab === 'profile') renderProfile(me.id);
   } catch (err) { toast(nice(err.message)); }
   b.disabled = false;
 };
 
 /* ---------- मोबाइल का बैक बटन ---------- */
-const OVS = ['rev', 'mng', 'sheet', 'upl', 'edp', 'cam', 'feed', 'pg'];
-const CLOSE = { rev: () => revClose(), cam: () => camClose(), mng: () => $('mng').classList.remove('open'), sheet: () => $('sheet').classList.remove('open'), upl: () => $('upl').classList.remove('open'), feed: () => closeViewer(), edp: () => $('edp').classList.remove('open'), pg: () => { $('pg').classList.remove('open'); goTab(viewerFrom); } };
+const OVS = ['crp', 'rev', 'mng', 'sheet', 'upl', 'edp', 'cam', 'feed', 'pg'];
+const CLOSE = { crp: () => closeCrop(), rev: () => revClose(), cam: () => camClose(), mng: () => $('mng').classList.remove('open'), sheet: () => $('sheet').classList.remove('open'), upl: () => $('upl').classList.remove('open'), feed: () => closeViewer(), edp: () => $('edp').classList.remove('open'), pg: () => { $('pg').classList.remove('open'); goTab(viewerFrom); } };
 let guard = false, selfBack = false;
 const anyOpen = () => OVS.some(id => $(id).classList.contains('open'));
 function syncBack() {
@@ -808,3 +910,4 @@ camSetMode('REEL');
 </script>
 </body>
 </html>
+
