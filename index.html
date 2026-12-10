@@ -89,7 +89,7 @@ input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);ou
 </div>
 
 <div id="app" class="hide">
-  <div id="top"><div class="sign sm"><b>स्टार गली</b></div><button id="out">बाहर निकलें</button></div>
+  <div id="top"><div class="sign sm"><b>स्टार गली</b></div><small style="margin:0 auto 0 8px;opacity:.85;font-weight:700">v2</small><button id="out">बाहर निकलें</button></div>
   <div id="feed"></div>
   <button id="add" aria-label="वीडियो डालें">+</button>
 </div>
@@ -138,6 +138,14 @@ const ICON = {
   snd: '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>'
 };
 
+ICON.share = '<svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>';
+async function share(b) {
+  const data = { title: 'स्टार गली', text: b.dataset.cap || 'स्टार गली पर देखें', url: b.dataset.url };
+  try {
+    if (navigator.share) await navigator.share(data);
+    else { await navigator.clipboard.writeText(data.url); toast('लिंक कॉपी हो गया'); }
+  } catch (e) { if (e.name !== 'AbortError') toast('शेयर नहीं हो पाया'); }
+}
 function toast(t) {
   const e = $('toast'); e.textContent = t; e.classList.add('show');
   clearTimeout(tt); tt = setTimeout(() => e.classList.remove('show'), 2800);
@@ -207,6 +215,7 @@ async function loadFeed() {
       <div class="acts">
         <button class="act like ${s.mine ? 'on' : ''}" data-id="${v.id}" aria-label="लाइक">${ICON.heart}<b>${s.n}</b></button>
         <button class="act cmt" data-id="${v.id}" aria-label="कमेंट">${ICON.chat}<b>कमेंट</b></button>
+        <button class="act shr" data-url="${esc(v.video_url)}" data-cap="${esc(v.caption)}" aria-label="शेयर">${ICON.share}<b>शेयर</b></button>
         <button class="act snd ${muted ? 'off' : ''}" aria-label="आवाज़">${ICON.snd}</button>
       </div>`;
     feed.appendChild(it); io.observe(it);
@@ -214,8 +223,9 @@ async function loadFeed() {
 }
 
 $('feed').addEventListener('click', e => {
-  const lk = e.target.closest('.like'), cm = e.target.closest('.cmt'), sn = e.target.closest('.snd');
+  const lk = e.target.closest('.like'), cm = e.target.closest('.cmt'), sn = e.target.closest('.snd'), sh = e.target.closest('.shr');
   if (lk) return like(lk);
+  if (sh) return share(sh);
   if (cm) return openComments(cm.dataset.id);
   if (sn) return toggleSound();
   const it = e.target.closest('.item'), v = it && it.querySelector('video');
