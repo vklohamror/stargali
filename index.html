@@ -30,14 +30,14 @@ input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);ou
 .item video,.item .mi{width:100%;height:100%;object-fit:cover;display:block}
 .item.paused::after{content:'▶';position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;font-size:30px;color:#fff;pointer-events:none}
 .shade{position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.7));pointer-events:none}
-.meta{position:absolute;left:16px;right:84px;bottom:calc(26px + env(safe-area-inset-bottom));text-shadow:0 1px 3px #000}
+.meta{position:absolute;left:16px;right:84px;bottom:calc(96px + env(safe-area-inset-bottom));text-shadow:0 1px 3px #000}
 .who{display:flex;align-items:center;gap:10px}.who b{font-size:19px}
 .fol{border:1.5px solid rgba(255,255,255,.85);border-radius:10px;padding:1px 14px;font-weight:700;font-size:15px;background:rgba(0,0,0,.3)}
 .fol.on{background:var(--gold);color:var(--bg);border-color:var(--gold);text-shadow:none}
 .mus{margin:4px 0;font-size:14px}
 .meta p{overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
 .ht{color:var(--gold);font-weight:700}
-.acts{position:absolute;right:8px;bottom:calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:12px}
+.acts{position:absolute;right:8px;bottom:calc(98px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:12px}
 .act{position:relative;min-width:54px;display:flex;flex-direction:column;align-items:center;font-size:13px;font-weight:600;text-shadow:0 1px 3px #000}
 .act svg{width:32px;height:32px;fill:#fff;filter:drop-shadow(0 1px 2px #000)}
 .like.on svg{fill:var(--pink)}.sav.on svg{fill:var(--gold)}
@@ -55,6 +55,20 @@ input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);ou
 .row{display:flex;gap:8px}.row .btn{width:auto;padding:12px 18px}
 #toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:40;max-width:90%;text-align:center;background:var(--ink);color:var(--bg);font-weight:600;padding:8px 16px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
 #toast.show{opacity:1}
+/* नीचे का मेन्यू और पेज */
+#nav{position:absolute;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));height:62px;z-index:6;display:flex;justify-content:space-around;align-items:center;padding:0 8px;border-radius:32px;background:rgba(18,12,48,.93)}
+#nav button{width:70px;height:46px;border-radius:23px;display:grid;place-items:center}
+#nav button.cur{background:rgba(255,255,255,.15)}
+#nav svg{width:26px;height:26px;fill:#fff}
+.nav-av{width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:15px}
+#pg{position:absolute;inset:0;z-index:1;overflow-y:auto;background:var(--bg);padding:calc(14px + env(safe-area-inset-top)) 14px calc(96px + env(safe-area-inset-bottom))}
+#pg input{margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.gc{position:relative;aspect-ratio:9/16;background:#000;overflow:hidden;border-radius:6px}
+.gc video,.gc img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.ph{display:flex;align-items:center;gap:14px;margin:6px 0 14px}
+.av{width:64px;height:64px;border-radius:50%;background:var(--gold);color:var(--bg);display:grid;place-items:center;font-size:28px;font-weight:800}
+.st{display:flex;justify-content:space-around;text-align:center;margin-bottom:14px}.st b{display:block;font-size:20px}
 /* कैमरा स्टूडियो */
 .cam{position:fixed;inset:0;z-index:30;background:#050506;display:none;flex-direction:column;padding:calc(8px + env(safe-area-inset-top)) 10px calc(6px + env(safe-area-inset-bottom))}
 .cam.open{display:flex}
@@ -80,7 +94,6 @@ input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);ou
 #rev{z-index:31;padding:0;background:#000}
 #rev video,#rev img{width:100%;height:100%;object-fit:contain}
 #rev .bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:12px;padding:0 18px calc(24px + env(safe-area-inset-bottom))}
-@media (min-width:600px){#app{max-width:440px;margin:0 auto}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -95,12 +108,19 @@ input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);ou
   <p id="msg"></p>
   <button class="btn" id="aBtn"></button>
   <button class="link" id="aSw"></button>
-  <small class="tag" style="opacity:.7">v5</small>
+  <small class="tag" style="opacity:.7">v6</small>
 </div>
 
 <div id="app" class="hide">
     <div id="feed"></div>
+  <div id="pg" class="hide"></div>
   <button id="add" aria-label="नया वीडियो">+</button>
+  <nav id="nav">
+    <button data-t="home" class="cur" aria-label="होम"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></button>
+    <button data-t="search" aria-label="खोजें"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></button>
+    <button data-t="saved" aria-label="Saved"><svg viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg></button>
+    <button data-t="profile" aria-label="प्रोफ़ाइल"><span class="nav-av" id="navMe">★</span></button>
+  </nav>
 </div>
 
 <div id="sheet" class="panel"><div class="card">
@@ -204,7 +224,7 @@ sb.auth.onAuthStateChange((_e, s) => setTimeout(() => { me = s?.user || null; sh
 function show() {
   $('auth').classList.toggle('hide', !!me);
   $('app').classList.toggle('hide', !me);
-  if (me && shownUid !== me.id) { shownUid = me.id; loadFeed(); }
+  if (me && shownUid !== me.id) { shownUid = me.id; loadMe(); goTab('home'); }
   if (!me) { shownUid = null; $('feed').innerHTML = ''; }
 }
 
@@ -216,14 +236,24 @@ const io = new IntersectionObserver(es => es.forEach(e => {
   else { v.pause(); v.currentTime = 0; }
 }), { threshold: 0.7 });
 
-async function loadFeed() {
+let lastOpts = {};
+async function loadFeed(o = {}) {
+  lastOpts = o;
   const feed = $('feed');
   feed.innerHTML = '<div class="empty">लोड हो रहा है…</div>';
-  const { data: vids, error } = await sb.from('videos')
+  let q = sb.from('videos')
     .select('id,video_url,caption,user_id,is_public,media_type,kind,profiles!videos_user_id_fkey(username)')
     .order('created_at', { ascending: false }).limit(30);
+  if (o.saved) {
+    const r = await sb.from('saves').select('video_id').eq('user_id', me.id);
+    const sids = (r.data || []).map(x => x.video_id);
+    if (!sids.length) { feed.innerHTML = '<div class="empty">अभी कुछ Save नहीं किया।<br>वीडियो पर Save दबाकर यहाँ रखें।</div>'; return; }
+    q = q.in('id', sids);
+  }
+  if (o.ids) q = q.in('id', o.ids);
+  const { data: vids, error } = await q;
   if (error) { feed.innerHTML = `<div class="empty">${esc(error.message)}</div>`; return; }
-  if (!vids.length) { feed.innerHTML = '<div class="empty">अभी कोई वीडियो नहीं है।<br>ऊपर + दबाकर पहला वीडियो डालें।<br><br><button class="link" onclick="sb.auth.signOut()">बाहर निकलें</button></div>'; return; }
+  if (!vids.length) { feed.innerHTML = '<div class="empty">अभी कोई वीडियो नहीं है।<br>ऊपर + दबाकर पहला वीडियो डालें।</div>'; return; }
   const ids = vids.map(v => v.id);
   const [lk, cm, sv, fl] = await Promise.all([
     sb.from('likes').select('video_id,user_id').in('video_id', ids),
@@ -241,7 +271,7 @@ async function loadFeed() {
     const s = L[v.id] || { n: 0, mine: false }, own = v.user_id === me.id, un = v.profiles?.username || 'star', f = myF.has(v.user_id);
     const it = document.createElement('section');
     const img = v.media_type === 'image';
-    it.className = 'item' + (img ? '' : ' paused');
+    it.className = 'item' + (img ? '' : ' paused'); it.dataset.vid = v.id;
     it.innerHTML = `${img ? `<img class="mi" src="${esc(v.video_url)}" alt="">` : `<video src="${esc(v.video_url)}" loop playsinline muted preload="metadata"></video>`}
       <div class="shade"></div>
       <div class="meta">
@@ -260,6 +290,7 @@ async function loadFeed() {
       </div>`;
     feed.appendChild(it); io.observe(it);
   });
+  if (o.startId) feed.querySelector(`[data-vid="${o.startId}"]`)?.scrollIntoView({ block: 'start' });
 }
 
 let triedFs = false;
@@ -357,13 +388,13 @@ $('mVis').onclick = () => { mPub = !mPub; $('mVis').textContent = visTxt(); };
 $('mSave').onclick = async () => {
   const { error } = await sb.from('videos').update({ caption: $('mCap').value.trim(), is_public: mPub }).eq('id', mId);
   if (error) return toast(nice(error.message));
-  $('mng').classList.remove('open'); toast('बदलाव सेव हो गए'); loadFeed();
+  $('mng').classList.remove('open'); toast('बदलाव सेव हो गए'); loadFeed(lastOpts);
 };
 $('mDel').onclick = async () => {
   if (!delArm) { delArm = true; $('mDel').textContent = 'पक्का हटाना है? दोबारा दबाएँ'; return; }
   const { error } = await sb.from('videos').delete().eq('id', mId);
   if (error) return toast(nice(error.message));
-  $('mng').classList.remove('open'); toast('वीडियो हटा दिया'); loadFeed();
+  $('mng').classList.remove('open'); toast('वीडियो हटा दिया'); loadFeed(lastOpts);
 };
 
 /* ---------- कैमरा स्टूडियो (PlayMax Ultra से) ---------- */
@@ -531,14 +562,85 @@ $('upBtn').onclick = async () => {
     });
     if (ins.error) throw ins.error;
     $('cap').value = ''; picked = null; $('picked').textContent = ''; $('upl').classList.remove('open');
-    toast('पोस्ट हो गया'); loadFeed();
+    toast('पोस्ट हो गया'); goTab('home');
   } catch (err) { toast(nice(err.message || 'कुछ गड़बड़ हुई, फिर कोशिश करें')); }
   b.disabled = false; b.textContent = 'पोस्ट करें';
 };
 
+/* ---------- नीचे का मेन्यू: होम / खोज / Saved / प्रोफ़ाइल ---------- */
+let tab = 'home', myName = '', viewerFrom = 'home', srchT;
+async function loadMe() {
+  const { data } = await sb.from('profiles').select('username').eq('id', me.id).maybeSingle();
+  myName = data?.username || ''; $('navMe').textContent = (myName[0] || '★').toUpperCase();
+}
+function goTab(t) {
+  tab = t;
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('cur', b.dataset.t === t));
+  const page = t === 'search' || t === 'profile';
+  $('feed').classList.remove('open');
+  $('pg').classList.toggle('hide', !page); $('feed').classList.toggle('hide', page); $('add').classList.toggle('hide', page);
+  if (t === 'search') renderSearch(); else if (t === 'profile') renderProfile();
+  else loadFeed(t === 'saved' ? { saved: true } : {});
+}
+$('nav').onclick = e => { const b = e.target.closest('button'); if (b) goTab(b.dataset.t); };
+function openViewer(ids, startId) {
+  viewerFrom = tab;
+  $('pg').classList.add('hide'); $('feed').classList.remove('hide'); $('add').classList.add('hide');
+  $('feed').classList.add('open'); loadFeed({ ids, startId });
+}
+function closeViewer() { $('feed').classList.remove('open'); goTab(viewerFrom); }
+const gridHtml = list => list.map(v => `<button class="gc" data-id="${v.id}">${v.media_type === 'image'
+  ? `<img src="${esc(v.video_url)}" alt="">`
+  : `<video src="${esc(v.video_url)}#t=0.1" muted playsinline preload="metadata"></video>`}</button>`).join('');
+$('pg').onclick = e => {
+  const c = e.target.closest('.gc'); if (!c) return;
+  openViewer(JSON.parse(c.parentElement.dataset.ids || '[]'), c.dataset.id);
+};
+function renderSearch() {
+  $('pg').innerHTML = '<input id="sIn" placeholder="नाम या #hashtag खोजें" autocomplete="off"><div class="grid" id="sGrid"></div>';
+  $('sIn').oninput = () => { clearTimeout(srchT); srchT = setTimeout(() => runSearch($('sIn').value.trim()), 350); };
+  runSearch('');
+}
+async function runSearch(qs) {
+  const box = $('sGrid'); if (!box) return;
+  const COLS = 'id,video_url,media_type'; let list = [];
+  if (!qs) {
+    list = (await sb.from('videos').select(COLS).order('created_at', { ascending: false }).limit(30)).data || [];
+  } else {
+    const t = qs.replace(/[%,()]/g, '').replace(/^@/, '');
+    const [a, p] = await Promise.all([
+      sb.from('videos').select(COLS).ilike('caption', '%' + t + '%').order('created_at', { ascending: false }).limit(30),
+      sb.from('profiles').select('id').ilike('username', '%' + t + '%').limit(20)
+    ]);
+    list = a.data || [];
+    const uids = (p.data || []).map(x => x.id);
+    if (uids.length) {
+      const { data: b } = await sb.from('videos').select(COLS).in('user_id', uids).order('created_at', { ascending: false }).limit(30);
+      const seen = new Set(list.map(x => x.id)); (b || []).forEach(x => { if (!seen.has(x.id)) list.push(x); });
+    }
+  }
+  if (!$('sGrid')) return;
+  box.dataset.ids = JSON.stringify(list.map(x => x.id));
+  box.innerHTML = list.length ? gridHtml(list) : '<p class="muted">कुछ नहीं मिला</p>';
+}
+async function renderProfile() {
+  const pg = $('pg'); pg.innerHTML = '<p class="muted">लोड हो रहा है…</p>';
+  const [mv, fr, fg] = await Promise.all([
+    sb.from('videos').select('id,video_url,media_type').eq('user_id', me.id).order('created_at', { ascending: false }),
+    sb.from('follows').select('follower_id', { count: 'exact', head: true }).eq('following_id', me.id),
+    sb.from('follows').select('following_id', { count: 'exact', head: true }).eq('follower_id', me.id)
+  ]);
+  const list = mv.data || [];
+  pg.innerHTML = `<div class="ph"><div class="av">${esc((myName[0] || '★').toUpperCase())}</div><b style="font-size:20px">@${esc(myName)}</b></div>
+    <div class="st"><div><b>${list.length}</b><small>Posts</small></div><div><b>${fr.count || 0}</b><small>Followers</small></div><div><b>${fg.count || 0}</b><small>Following</small></div></div>
+    <button class="btn" id="pOut" style="background:var(--panel);color:var(--ink);margin-bottom:14px">बाहर निकलें (Logout)</button>
+    <div class="grid" data-ids='${JSON.stringify(list.map(x => x.id))}'>${list.length ? gridHtml(list) : '<p class="muted">अभी कोई पोस्ट नहीं</p>'}</div>`;
+  $('pOut').onclick = () => sb.auth.signOut();
+}
+
 /* ---------- मोबाइल का बैक बटन ---------- */
-const OVS = ['rev', 'mng', 'sheet', 'upl', 'cam'];
-const CLOSE = { rev: () => revClose(), cam: () => camClose(), mng: () => $('mng').classList.remove('open'), sheet: () => $('sheet').classList.remove('open'), upl: () => $('upl').classList.remove('open') };
+const OVS = ['rev', 'mng', 'sheet', 'upl', 'cam', 'feed'];
+const CLOSE = { rev: () => revClose(), cam: () => camClose(), mng: () => $('mng').classList.remove('open'), sheet: () => $('sheet').classList.remove('open'), upl: () => $('upl').classList.remove('open'), feed: () => closeViewer() };
 let guard = false, selfBack = false;
 const anyOpen = () => OVS.some(id => $(id).classList.contains('open'));
 function syncBack() {
