@@ -60,8 +60,8 @@ input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);ou
 .cam.open{display:flex}
 
 .cround{width:46px;height:46px;border-radius:50%;background:#191a1d;border:1px solid #ffffff18;font-size:22px;display:grid;place-items:center}
-.camprev{position:relative;flex:1;min-height:0;margin:8px 0;align-self:center;width:min(100%,calc((100dvh - 150px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .5625));border-radius:28px;overflow:hidden;background:#111}
-.camprev video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.camprev{position:relative;flex:1;min-height:0;margin:8px 0;align-self:stretch;border-radius:28px;overflow:hidden;background:#111}
+.camprev video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 #camMsg{position:absolute;inset:0;z-index:1;display:grid;place-items:center;text-align:center;padding:30px;color:var(--muted)}
 .chip{position:absolute;top:14px;z-index:2;background:rgba(40,50,60,.8);padding:3px 14px;border-radius:999px;font-size:12px;letter-spacing:1px;font-weight:700}
 #camStat{left:50%;transform:translateX(-50%)}#camTime{right:14px}
@@ -95,11 +95,11 @@ input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);ou
   <p id="msg"></p>
   <button class="btn" id="aBtn"></button>
   <button class="link" id="aSw"></button>
+  <small class="tag" style="opacity:.7">v5</small>
 </div>
 
 <div id="app" class="hide">
-  <div id="top"><div class="sign sm"><b>स्टार गली</b></div><small style="margin:0 10px 0 8px;opacity:.85;font-weight:700">v4</small><button id="out">बाहर निकलें</button></div>
-  <div id="feed"></div>
+    <div id="feed"></div>
   <button id="add" aria-label="नया वीडियो">+</button>
 </div>
 
@@ -122,6 +122,7 @@ input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);ou
   <button class="btn" id="mVis" style="background:var(--bg);color:var(--ink)"></button>
   <button class="btn" id="mSave">बदलाव सेव करें</button>
   <button class="btn" id="mDel" style="background:var(--pink);color:#fff">वीडियो हटाएँ</button>
+  <button class="link" id="out2">बाहर निकलें (Logout)</button>
 </div></div>
 
 <div id="cam" class="cam">
@@ -198,7 +199,7 @@ $('aBtn').onclick = async () => {
   if (error) { $('msg').textContent = nice(error.message); return; }
   if (!data.session) $('msg').textContent = 'ईमेल पर आया लिंक खोलकर खाता पक्का करें, फिर लॉगिन करें';
 };
-$('out').onclick = () => sb.auth.signOut();
+$('out2').onclick = () => sb.auth.signOut();
 sb.auth.onAuthStateChange((_e, s) => setTimeout(() => { me = s?.user || null; show(); }, 0));
 function show() {
   $('auth').classList.toggle('hide', !!me);
@@ -222,7 +223,7 @@ async function loadFeed() {
     .select('id,video_url,caption,user_id,is_public,media_type,kind,profiles!videos_user_id_fkey(username)')
     .order('created_at', { ascending: false }).limit(30);
   if (error) { feed.innerHTML = `<div class="empty">${esc(error.message)}</div>`; return; }
-  if (!vids.length) { feed.innerHTML = '<div class="empty">अभी कोई वीडियो नहीं है।<br>ऊपर + दबाकर पहला वीडियो डालें।</div>'; return; }
+  if (!vids.length) { feed.innerHTML = '<div class="empty">अभी कोई वीडियो नहीं है।<br>ऊपर + दबाकर पहला वीडियो डालें।<br><br><button class="link" onclick="sb.auth.signOut()">बाहर निकलें</button></div>'; return; }
   const ids = vids.map(v => v.id);
   const [lk, cm, sv, fl] = await Promise.all([
     sb.from('likes').select('video_id,user_id').in('video_id', ids),
@@ -261,7 +262,9 @@ async function loadFeed() {
   });
 }
 
+let triedFs = false;
 $('feed').addEventListener('click', e => {
+  if (!triedFs) { triedFs = true; document.documentElement.requestFullscreen?.().catch(() => {}); }
   const q = s => e.target.closest(s);
   if (q('.like')) return like(q('.like'));
   if (q('.cmt')) return openComments(q('.cmt').dataset.id);
@@ -392,7 +395,7 @@ async function camStart() {
   if (!navigator.mediaDevices?.getUserMedia) { $('camMsg').classList.remove('hide'); return; }
   camStop(); camFlash = false; $('tFlash').classList.remove('on');
   try {
-    const vid = { facingMode: camFacing, width: { ideal: 720 }, height: { ideal: 1280 } };
+    const vid = { facingMode: camFacing, width: { ideal: 1280 }, height: { ideal: 960 } };
     try { camStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: vid }); }
     catch (e) { camStream = await navigator.mediaDevices.getUserMedia({ audio: false, video: vid }); }
     const tr = camStream.getVideoTracks()[0], cap = tr.getCapabilities?.() || {};
@@ -403,7 +406,8 @@ async function camStart() {
     v.style.transform = camFacing === 'user' ? 'scaleX(-1)' : 'none';
     await v.play().catch(() => {});
     $('camMsg').classList.add('hide');
-    $('camStat').textContent = camFacing === 'user' ? 'FRONT CAMERA' : 'BACK CAMERA';
+    const st = tr.getSettings();
+    $('camStat').textContent = (camFacing === 'user' ? 'FRONT CAMERA ' : 'BACK CAMERA ') + st.width + '×' + st.height;
   } catch (e) { $('camMsg').classList.remove('hide'); toast('कैमरा नहीं खुला, अनुमति जाँचें'); }
 }
 function camStop() { camStream?.getTracks().forEach(t => t.stop()); camStream = null; $('camVid').srcObject = null; }
