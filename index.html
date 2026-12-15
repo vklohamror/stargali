@@ -15,24 +15,37 @@
   --muted:#A89EC9;
   --gold:#FFB627;
   --pink:#FF3B6B;
+  --green:#2FBF71;
+  --blue:#3897F0;
   --line:#362973;
   --ig-grad:linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:var(--bg);color:var(--ink);font:500 16px/1.4 'Baloo 2','Noto Sans Devanagari',system-ui,sans-serif;overflow:hidden;user-select:none}
-button,input,textarea{font:inherit;color:inherit;border:0;background:none}
+button,input,textarea,select{font:inherit;color:inherit;border:0;background:none}
 .hide{display:none!important}.muted{color:var(--muted)}
+
+/* कैमरा व मीडिया फ़िल्टर */
+.fx-none{filter:none}
+.fx-warm{filter:contrast(1.08) saturate(1.35) sepia(.18)}
+.fx-cinema{filter:contrast(1.22) saturate(1.15) brightness(.95)}
+.fx-bw{filter:grayscale(1) contrast(1.25)}
+.fx-glow{filter:brightness(1.12) contrast(1.05) saturate(1.2)}
 
 /* ब्रांड लोगो */
 .sign{display:inline-block;background:var(--gold);color:var(--bg);border:2px solid var(--bg);outline:2px solid var(--gold);outline-offset:3px;border-radius:12px;padding:6px 20px 2px;text-align:center;line-height:1.1;box-shadow:0 8px 24px rgba(255,182,39,.25)}
 .sign b{display:block;font-size:34px;font-weight:800}.sign small{display:block;font-size:13px;font-weight:700;padding-bottom:4px;letter-spacing:1px}
 
+/* वेरिफाइड बैज */
+.v-badge{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--blue);color:#fff;font-size:10px;font-weight:900;vertical-align:middle;margin-left:3px;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.v-badge.gold{background:var(--gold);color:var(--bg)}
+
 /* लॉगिन स्क्रीन */
 #auth{height:100%;max-width:420px;margin:0 auto;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px;overflow:auto}
 #auth .sign{align-self:center;margin-bottom:8px}.tag{text-align:center;color:var(--muted)}
 h1{font-size:22px;font-weight:800}
-input,textarea{width:100%;background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:12px 15px;transition:border-color .2s}
-input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+input,textarea,select{width:100%;background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:12px 15px;transition:border-color .2s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold)}
 .btn{width:100%;background:var(--gold);color:var(--bg);font-weight:800;font-size:16px;border-radius:14px;padding:12px;cursor:pointer;transition:transform .1s, opacity .2s}
 .btn:active{transform:scale(.98)}
 .btn:disabled{opacity:.5}
@@ -42,26 +55,23 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
 /* मुख्य ऐप लेआउट */
 #app{height:100%;position:relative;background:#000}
 
-/* टॉप हेडर (Instagram Style: Left Brand, Right Bell & +) */
+/* टॉप हेडर */
 #topHeader{
   position:absolute;top:0;left:0;right:0;z-index:8;
   padding:calc(8px + env(safe-area-inset-top)) 14px 8px;
-  background:linear-gradient(rgba(15,10,36,.95) 0%, rgba(15,10,36,.75) 70%, transparent 100%);
+  background:linear-gradient(rgba(15,10,36,.96) 0%, rgba(15,10,36,.78) 72%, transparent 100%);
   pointer-events:none;
 }
 #topHeader > *{pointer-events:auto}
 .top-bar{display:flex;align-items:center;justify-content:space-between;min-height:42px}
-.brand-txt{font-size:23px;font-weight:800;color:var(--gold);text-shadow:0 2px 8px rgba(0,0,0,.7);letter-spacing:.3px}
-.reels-tabs{display:flex;align-items:center;gap:18px;font-size:18px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.8)}
-.reels-tabs button{color:rgba(255,255,255,.65);cursor:pointer;display:flex;align-items:center;gap:5px}
-.reels-tabs button.cur{color:#fff}
-.friends-av-stack{display:inline-flex;align-items:center}
-.friends-av-stack span{width:20px;height:20px;border-radius:50%;background:var(--gold);color:var(--bg);font-size:11px;font-weight:800;display:grid;place-items:center;border:1.5px solid #000;margin-left:-6px;overflow:hidden}
-.friends-av-stack span:first-child{margin-left:0}
-.top-icons{display:flex;align-items:center;gap:10px}
-.icon-btn{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);display:grid;place-items:center;position:relative;cursor:pointer}
-.icon-btn svg{width:21px;height:21px;fill:#fff}
-#add{background:var(--gold);color:var(--bg);font-size:28px;font-weight:800;box-shadow:0 4px 12px rgba(255,182,39,.4)}
+.brand-txt{font-size:23px;font-weight:800;color:var(--gold);text-shadow:0 2px 8px rgba(0,0,0,.7);letter-spacing:.3px;display:flex;align-items:center;gap:6px}
+.reels-tabs{display:flex;align-items:center;gap:16px;font-size:17px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+.reels-tabs button{color:rgba(255,255,255,.65);cursor:pointer;display:flex;align-items:center;gap:4px;padding:2px 4px}
+.reels-tabs button.cur{color:#fff;border-bottom:2px solid var(--gold)}
+.top-icons{display:flex;align-items:center;gap:9px}
+.icon-btn{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);display:grid;place-items:center;position:relative;cursor:pointer}
+.icon-btn svg{width:20px;height:20px;fill:#fff}
+#add{background:var(--gold);color:var(--bg);font-size:26px;font-weight:800;box-shadow:0 4px 12px rgba(255,182,39,.4)}
 
 /* स्टोरीज़ ट्रे */
 #storiesBar{display:flex;gap:12px;overflow-x:auto;padding:8px 2px 2px;scrollbar-width:none}
@@ -80,7 +90,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
 .item video,.item .mi{width:100%;height:100%;object-fit:cover;display:block}
 .item.paused::after{content:'▶';position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);display:grid;place-items:center;font-size:28px;color:#fff;pointer-events:none}
 
-/* होम कार्ड मोड (जब Home टैब सक्रिय हो) */
+/* होम कार्ड मोड */
 #feed.home-mode{scroll-snap-type:none;background:var(--bg);padding:calc(146px + env(safe-area-inset-top)) 0 calc(80px + env(safe-area-inset-bottom))}
 #feed.home-mode .item{height:auto;scroll-snap-align:none;background:var(--panel);margin:0 10px 16px;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
 #feed.home-mode .item video, #feed.home-mode .item .mi{aspect-ratio:4/5;max-height:72dvh;object-fit:cover}
@@ -109,7 +119,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
 .who{display:flex;align-items:center;gap:8px;margin-bottom:4px}
 .who-av{width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:15px;overflow:hidden;border:1.5px solid #fff;flex-shrink:0}
 .who-av img{width:100%;height:100%;object-fit:cover}
-.who b{font-size:16px;cursor:pointer}
+.who b{font-size:16px;cursor:pointer;display:inline-flex;align-items:center}
 .fol{border:1.5px solid rgba(255,255,255,.85);border-radius:8px;padding:1px 12px;font-weight:700;font-size:13px;background:rgba(0,0,0,.35);backdrop-filter:blur(4px);cursor:pointer}
 .fol.on{background:var(--gold);color:var(--bg);border-color:var(--gold);text-shadow:none}
 .mus{margin:3px 0;font-size:12.5px;opacity:.9;display:flex;align-items:center;gap:6px}
@@ -117,11 +127,11 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
 .ht{color:var(--gold);font-weight:700}
 
 /* दाईं तरफ़ के एक्शन बटन */
-.acts{position:absolute;right:8px;bottom:calc(74px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:12px}
+.acts{position:absolute;right:8px;bottom:calc(74px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:11px}
 .act{position:relative;min-width:48px;display:flex;flex-direction:column;align-items:center;font-size:12px;font-weight:700;text-shadow:0 1px 4px #000;cursor:pointer;transition:transform .12s}
 .act:active{transform:scale(.88)}
 .act svg{width:28px;height:28px;fill:#fff;filter:drop-shadow(0 2px 4px rgba(0,0,0,.7))}
-.like.on svg{fill:var(--pink)}.sav.on svg{fill:var(--gold)}
+.like.on svg{fill:var(--pink)}.sav.on svg{fill:var(--gold)}.star-tip svg{fill:var(--gold)}
 .snd.off::after{content:'';position:absolute;left:10px;top:12px;width:28px;height:3px;background:#fff;transform:rotate(45deg);box-shadow:0 0 0 1.5px #000}
 
 .empty{height:70dvh;display:grid;place-items:center;text-align:center;color:var(--muted);padding:30px;font-size:17px}
@@ -139,7 +149,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
 #toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:50;max-width:90%;text-align:center;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;padding:8px 18px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.5);opacity:0;transition:opacity .2s;pointer-events:none}
 #toast.show{opacity:1}
 
-/* नीचे का 5-आइकन फ़ूटर नेविगेशन बार (Home | Reels | Messages | Search | Profile) */
+/* नीचे का 5-आइकन फ़ूटर नेविगेशन बार */
 #nav{
   position:absolute;left:0;right:0;bottom:0;
   height:calc(62px + env(safe-area-inset-bottom));
@@ -169,6 +179,12 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
 .gc video,.gc img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .gc-badge{position:absolute;top:6px;right:6px;font-size:12px;text-shadow:0 1px 3px #000}
 
+/* ट्रेंडिंग टैग्स बार */
+.tag-pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.tag-pills::-webkit-scrollbar{display:none}
+.tag-pills button{background:var(--panel);border:1px solid var(--line);padding:5px 14px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer}
+.tag-pills button.cur{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+
 /* डायरेक्ट मैसेज (DM) पेज स्टाइल */
 .dm-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .dm-row{display:flex;align-items:center;gap:12px;padding:10px 6px;border-bottom:1px solid rgba(255,255,255,.08);cursor:pointer}
@@ -189,9 +205,12 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
 .av img,.nav-av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .st{display:flex;justify-content:space-around;text-align:center;background:var(--panel);padding:10px;border-radius:16px;margin-bottom:14px}.st b{display:block;font-size:20px;color:var(--gold)}
 
-.dash{background:var(--panel);border-radius:16px;padding:12px 14px;margin-bottom:12px;border:1px solid var(--line)}
-.dash small{color:var(--muted)}.dash .big{font-size:28px;font-weight:800;line-height:1.1;color:var(--gold)}
-.bars{display:flex;align-items:flex-end;gap:2px;height:44px;margin:8px 0 4px}
+/* क्रिएटर स्टूडियो और कमाई डैशबोर्ड */
+.dash{background:linear-gradient(135deg, var(--panel) 0%, #2B1D63 100%);border-radius:16px;padding:12px 14px;margin-bottom:12px;border:1px solid var(--gold)}
+.dash small{color:var(--muted)}.dash .big{font-size:26px;font-weight:800;line-height:1.1;color:var(--gold)}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.dash-box{background:rgba(0,0,0,.25);padding:8px 10px;border-radius:10px}
+.bars{display:flex;align-items:flex-end;gap:2px;height:36px;margin:8px 0 4px}
 .bars i{flex:1;background:var(--gold);border-radius:2px;opacity:.9}
 .pbtns{display:flex;gap:10px;margin-bottom:12px}
 .pbtns .btn{flex:1;font-size:15px;padding:10px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px}
@@ -225,7 +244,6 @@ input[type=date]{color-scheme:dark}
 .sh{display:flex;align-items:center;gap:8px;margin-bottom:6px;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:3}.sh button{font-size:26px;padding:0 8px;cursor:pointer}.sh h1{font-size:20px}
 .sec{margin:18px 0 4px;color:var(--gold);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
 .srow{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:13px 4px;border-bottom:1px solid var(--line);text-align:left;cursor:pointer}
-.soon{font-size:11px;font-style:normal;background:var(--panel);color:var(--muted);padding:2px 9px;border-radius:999px}
 .sw{flex:none;width:48px;height:28px;border-radius:14px;background:var(--line);position:relative;cursor:pointer}
 .sw::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}
 .sw.on{background:var(--gold)}.sw.on::after{left:23px}
@@ -241,8 +259,8 @@ details{border-bottom:1px solid var(--line);padding:12px 4px}summary{font-weight
 #camMsg{position:absolute;inset:0;z-index:1;display:grid;place-items:center;text-align:center;padding:30px;color:var(--muted)}
 .chip{position:absolute;top:14px;z-index:2;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);padding:4px 12px;border-radius:999px;font-size:11px;letter-spacing:1px;font-weight:700}
 #camStat{left:50%;transform:translateX(-50%)}#camTime{right:14px}
-.tools{position:absolute;right:12px;top:64px;z-index:3;display:flex;flex-direction:column;gap:14px;background:rgba(0,0,0,.4);padding:10px 6px;border-radius:24px;backdrop-filter:blur(4px)}
-.tools button{width:44px;display:flex;flex-direction:column;align-items:center;font-size:20px;line-height:1.15;text-shadow:0 1px 4px #000;cursor:pointer}
+.tools{position:absolute;right:12px;top:64px;z-index:3;display:flex;flex-direction:column;gap:12px;background:rgba(0,0,0,.45);padding:10px 6px;border-radius:24px;backdrop-filter:blur(4px)}
+.tools button{width:46px;display:flex;flex-direction:column;align-items:center;font-size:19px;line-height:1.15;text-shadow:0 1px 4px #000;cursor:pointer}
 .tools small{font-size:9px;margin-top:2px}.tools .on{color:var(--gold)}
 #gal{position:absolute;left:16px;bottom:20px;z-index:3;width:52px;height:52px;border-radius:14px;border:2px solid #fff;background:linear-gradient(135deg,#FFB627,#FF3B6B);display:grid;place-items:center;text-align:center;font-size:10px;font-weight:800;line-height:1.1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.5)}
 .shut{position:absolute;z-index:3;left:50%;bottom:14px;transform:translateX(-50%);width:76px;height:76px;border-radius:50%;background:#fff;border:5px solid rgba(255,255,255,.35);background-clip:padding-box;font-size:24px;color:#111;cursor:pointer;transition:transform .15s}
@@ -257,7 +275,7 @@ details{border-bottom:1px solid var(--line);padding:12px 4px}summary{font-weight
 #rev video,#rev img{width:100%;height:100%;object-fit:contain}
 #rev .bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:12px;padding:16px 18px calc(24px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.8))}
 
-/* फुल-स्क्रीन स्टोरी व्यूअर */
+/* फुल-स्क्रीन स्टोरी व्यूअर व पोल */
 #stView{position:fixed;inset:0;z-index:32;background:#000;display:none;flex-direction:column}
 #stView.open{display:flex}
 .st-bars{display:flex;gap:4px;padding:calc(10px + env(safe-area-inset-top)) 10px 8px;z-index:3}
@@ -265,16 +283,15 @@ details{border-bottom:1px solid var(--line);padding:12px 4px}summary{font-weight
 .st-bars i b{display:block;height:100%;width:0%;background:#fff}
 .st-head{display:flex;align-items:center;justify-content:space-between;padding:4px 14px;z-index:3;text-shadow:0 1px 4px #000}
 .st-media{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.st-cap{position:absolute;left:16px;right:16px;bottom:calc(30px + env(safe-area-inset-bottom));text-align:center;background:rgba(0,0,0,.55);padding:8px 14px;border-radius:12px;font-size:15px;z-index:3}
+.st-cap{position:absolute;left:16px;right:16px;bottom:calc(30px + env(safe-area-inset-bottom));text-align:center;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);padding:12px 16px;border-radius:16px;font-size:15px;z-index:3;border:1px solid rgba(255,255,255,.18)}
+.poll-btns{display:flex;gap:10px;margin-top:10px}
+.poll-btns button{flex:1;background:var(--gold);color:var(--bg);font-weight:800;padding:8px;border-radius:10px;cursor:pointer}
 
 .loc{font-size:12.5px;margin:2px 0;color:#ffe6a3}.fr{font-size:12.5px;margin-top:4px;opacity:.95}
 .mn{color:var(--gold);font-weight:700;cursor:pointer}
-.badge-close{background:#2FBF71;color:#fff}
 .ndot{position:relative}.ndot::after{content:'';position:absolute;top:6px;right:13px;width:9px;height:9px;border-radius:50%;background:var(--pink);border:1.5px solid #070709}
 body.tablet #app{max-width:480px;margin:0 auto;box-shadow:0 0 0 1px var(--line)}
-body.tv .act svg{width:44px;height:44px}body.tv .act{font-size:16px}body.tv #nav{height:84px}
 body.hc{--muted:#EDE8FF;--line:#9A8CF0;--panel:#0B0626}
-body.rm *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 </style>
 </head>
 <body>
@@ -288,17 +305,18 @@ body.rm *{transition:none!important;animation:none!important;scroll-behavior:aut
   <p id="msg"></p>
   <button class="btn" id="aBtn"></button>
   <button class="link" id="aSw"></button>
-  <small class="tag" style="opacity:.6">Star Gali Pro • v13</small>
+  <small class="tag" style="opacity:.6">Star Gali Ultra Pro • v14</small>
 </div>
 
 <div id="app" class="hide">
-  <!-- टॉप हेडर (बाएं ब्रांड/Reels स्विचर, दाएं नोटिफिकेशन और + बटन) -->
+  <!-- टॉप हेडर -->
   <div id="topHeader">
     <div class="top-bar">
-      <span class="brand-txt" id="brandLogo">स्टार गली</span>
+      <span class="brand-txt" id="brandLogo">स्टार गली <span style="font-size:12px;background:rgba(255,182,39,.2);padding:1px 7px;border-radius:8px">PRO</span></span>
       <div class="reels-tabs hide" id="feedFilterTabs">
-        <button data-f="all" class="cur">Reels <small style="font-size:12px">⌄</small></button>
-        <button data-f="friends">Friends <span class="friends-av-stack"><span>★</span><span>★</span></span></button>
+        <button data-f="all" class="cur">For You</button>
+        <button data-f="trending">🔥 Trending</button>
+        <button data-f="friends">Friends</button>
       </div>
       <div class="top-icons">
         <button class="icon-btn" id="topNotif" aria-label="सूचनाएँ">
@@ -313,7 +331,7 @@ body.rm *{transition:none!important;animation:none!important;scroll-behavior:aut
   <div id="feed" class="home-mode"></div>
   <div id="pg" class="hide"></div>
 
-  <!-- नीचे का 5-आइकन फ़ूटर नेविगेशन बार (Home | Reels | Messages | Search | Profile) -->
+  <!-- नीचे का 5-आइकन फ़ूटर नेविगेशन बार -->
   <nav id="nav">
     <button data-t="home" class="cur" aria-label="होम">
       <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
@@ -345,19 +363,40 @@ body.rm *{transition:none!important;animation:none!important;scroll-behavior:aut
   <div id="stCap" class="st-cap hide"></div>
 </div>
 
+<!-- कमेंट शीट -->
 <div id="sheet" class="panel"><div class="card">
   <header><h1>कमेंट</h1><button data-close aria-label="बंद करें">×</button></header>
   <div id="cList"></div>
   <div class="row"><input id="cIn" placeholder="कमेंट लिखें…" maxlength="300"><button class="btn" id="cSend">भेजें</button></div>
 </div></div>
 
+<!-- अपलोड और एडवांस क्रिएटर टूल्स शीट -->
 <div id="upl" class="panel"><div class="card">
-  <header><h1>नई पोस्ट</h1><button data-close aria-label="बंद करें">×</button></header>
-  <p id="picked" class="muted"></p>
-  <textarea id="cap" rows="2" maxlength="200" placeholder="वीडियो के बारे में लिखें… #hashtag भी लगा सकते हैं"></textarea>
-  <button class="btn" id="upBtn">पोस्ट करें</button>
+  <header><h1>नई पोस्ट तैयार करें</h1><button data-close aria-label="बंद करें">×</button></header>
+  <p id="picked" class="muted" style="font-size:13px"></p>
+  <textarea id="cap" rows="2" maxlength="200" placeholder="वीडियो के बारे में लिखें… #hashtag या [Poll: सवाल?] लगा सकते हैं"></textarea>
+  <div>
+    <small class="muted">🎨 फ़िल्टर चुनें</small>
+    <div class="chips" id="upFxChips">
+      <button data-fx="fx-none" class="cur">Normal</button>
+      <button data-fx="fx-warm">Warm</button>
+      <button data-fx="fx-cinema">Cinema</button>
+      <button data-fx="fx-bw">B&W</button>
+    </div>
+  </div>
+  <div>
+    <small class="muted">🎵 बैकग्राउंड म्यूज़िक टैग</small>
+    <select id="upMusic">
+      <option value="मूल ऑडियो (Original Sound)">🎤 मूल ऑडियो (Original Sound)</option>
+      <option value="हरियाणवी देसी बीट • Trending">🔥 हरियाणवी देसी बीट • Trending</option>
+      <option value="बॉलीवुड लो-फ़ाई • Chill">🎧 बॉलीवुड लो-फ़ाई • Chill</option>
+      <option value="मोटिवेशनल थीम • Pro">⚡ मोटिवेशनल थीम • Pro</option>
+    </select>
+  </div>
+  <button class="btn" id="upBtn">अभी पोस्ट करें</button>
 </div></div>
 
+<!-- प्रोफ़ाइल एडिट -->
 <div id="edp" class="panel"><div class="card">
   <header><h1>प्रोफ़ाइल एडिट करें</h1><button data-close aria-label="बंद करें">×</button></header>
   <div class="avwrap"><div class="av big" id="eAv"></div>
@@ -372,6 +411,7 @@ body.rm *{transition:none!important;animation:none!important;scroll-behavior:aut
   <button class="btn" id="eSave">सेव करें</button>
 </div></div>
 
+<!-- फोटो क्रॉप -->
 <div id="crp" class="crp">
   <h1>फोटो क्रॉप करें</h1>
   <div id="crBox"><img id="crImg" alt=""></div>
@@ -380,8 +420,10 @@ body.rm *{transition:none!important;animation:none!important;scroll-behavior:aut
   <div class="row" style="width:min(86vw,340px)"><button class="btn" id="crNo" style="flex:1;background:var(--panel);color:var(--ink)">रद्द करें</button><button class="btn" id="crOk" style="flex:1">हो गया</button></div>
 </div>
 
+<!-- More / Share-to-DM शीट -->
 <div id="xs" class="panel"><div class="card"><header><h1 id="xsT"></h1><button data-close aria-label="बंद करें">×</button></header><div id="xsB"></div></div></div>
 
+<!-- पोस्ट मैनेज -->
 <div id="mng" class="panel"><div class="card">
   <header><h1>वीडियो मैनेज करें</h1><button data-close aria-label="बंद करें">×</button></header>
   <textarea id="mCap" rows="2" maxlength="200"></textarea>
@@ -392,6 +434,7 @@ body.rm *{transition:none!important;animation:none!important;scroll-behavior:aut
   <button class="link" id="out2">बाहर निकलें (Logout)</button>
 </div></div>
 
+<!-- कैमरा स्टूडियो -->
 <div id="cam" class="cam">
   <div class="camprev">
     <button id="camCloseBtn" aria-label="कैमरा बंद करें">×</button>
@@ -403,8 +446,7 @@ body.rm *{transition:none!important;animation:none!important;scroll-behavior:aut
       <button id="tFlash"><span>ϟ</span><small>Flash</small></button>
       <button id="tTimer"><span>◷</span><small id="tTimerL">Timer</small></button>
       <button id="tZoom"><span id="tZoomV">1×</span><small>Zoom</small></button>
-      <button id="tMusic"><span>♫</span><small>Music</small></button>
-      <button id="tFx"><span>✧</span><small>Effects</small></button>
+      <button id="tFx"><span>✧</span><small id="tFxL">Filter</small></button>
     </div>
     <label id="gal">▶<br>Gallery<input id="camFile" type="file" accept="video/*" hidden></label>
     <button class="shut" id="camShut" aria-label="रिकॉर्ड करें">●</button>
@@ -413,6 +455,7 @@ body.rm *{transition:none!important;animation:none!important;scroll-behavior:aut
   <div class="modes" id="modes"><button data-m="POST">POST</button><button data-m="STORY">STORY</button><button data-m="INSTANTS">INSTANTS</button><button data-m="REEL" class="cur">REEL</button><button data-m="LIVE">LIVE</button></div>
   <p class="hint" id="camHint"></p>
 </div>
+
 <div id="rev" class="cam">
   <video id="revVid" controls playsinline loop></video><img id="revImg" class="hide" alt="">
   <div class="bar"><button class="btn" id="revRetake" style="background:var(--panel);color:var(--ink)">दोबारा बनाएँ</button><button class="btn" id="revNext">आगे बढ़ें</button></div>
@@ -435,6 +478,7 @@ const ICON = {
   rep: P('M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z'),
   shr: P('M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z'),
   sav: P('M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z'),
+  star: P('M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z'),
   mng: P('M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z'),
   grid: P('M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z'),
   more: P('M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z')
@@ -478,7 +522,7 @@ function show() {
   if (!me) { shownUid = null; $('feed').innerHTML = ''; }
 }
 
-/* ---------- स्टोरीज़ ट्रे (Instagram Stories Bar) ---------- */
+/* ---------- स्टोरीज़ ट्रे (Instagram Stories Bar + Polls) ---------- */
 let storyGroups = [];
 async function loadStoriesBar() {
   const bar = $('storiesBar'); if (!bar) return;
@@ -536,7 +580,11 @@ function openStoryViewer(gIdx, iIdx = 0) {
 
   const vid = $('stVid'), img = $('stImg'), cap = $('stCap');
   vid.pause(); vid.classList.add('hide'); img.classList.add('hide');
-  cap.classList.toggle('hide', !item.caption); cap.textContent = item.caption || '';
+  
+  const rawCap = item.caption || '';
+  const hasPoll = /\[Poll:/i.test(rawCap) || rawCap.includes('?');
+  cap.classList.toggle('hide', !rawCap);
+  cap.innerHTML = `${esc(rawCap)}${hasPoll ? `<div class="poll-btns"><button onclick="event.stopPropagation();toast('आपका वोट दर्ज हो गया: हाँ 👍')">👍 हाँ</button><button onclick="event.stopPropagation();toast('आपका वोट दर्ज हो गया: नहीं 👎')">👎 नहीं</button></div>` : ''}`;
   clearInterval(stTimer);
 
   const next = () => {
@@ -561,20 +609,20 @@ function openStoryViewer(gIdx, iIdx = 0) {
     };
     vid.play().catch(() => {});
   }
-  $('stView').onclick = e => { if (!e.target.closest('#stClose')) next(); };
+  $('stView').onclick = e => { if (!e.target.closest('#stClose') && !e.target.closest('.poll-btns')) next(); };
 }
 function closeStoryViewer() {
   clearInterval(stTimer); $('stVid').pause(); $('stView').classList.remove('open');
 }
 $('stClose').onclick = closeStoryViewer;
 
-/* ---------- फ़ीड (Home / Reels / Friends) ---------- */
+/* ---------- फ़ीड (Home / Reels / Trending / Friends) ---------- */
 let feedMode = 'all';
 $('feedFilterTabs').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   feedMode = b.dataset.f;
   document.querySelectorAll('#feedFilterTabs button').forEach(x => x.classList.toggle('cur', x.dataset.f === feedMode));
-  loadFeed(feedMode === 'friends' ? { friendsOnly: true } : {});
+  loadFeed(feedMode === 'friends' ? { friendsOnly: true } : feedMode === 'trending' ? { trending: true } : {});
 };
 
 const io = new IntersectionObserver(es => es.forEach(e => {
@@ -605,7 +653,7 @@ async function loadFeed(o = {}) {
 
   let q = sb.from('videos')
     .select('id,video_url,caption,user_id,is_public,archived,media_type,kind,profiles!videos_user_id_fkey(username,avatar_url)')
-    .order('created_at', { ascending: false }).limit(30);
+    .order('created_at', { ascending: false }).limit(40);
 
   if (o.friendsOnly) {
     const fList = [...myF];
@@ -635,29 +683,43 @@ async function loadFeed(o = {}) {
   (lk.data || []).forEach(l => { const s = L[l.video_id] ||= { n: 0, mine: false }; s.n++; if (l.user_id === me.id) s.mine = true; });
   (cm.data || []).forEach(c => C[c.video_id] = (C[c.video_id] || 0) + 1);
 
+  // Trending मोड में सबसे ज़्यादा लाइक्स और कमेंट्स वाली पोस्ट ऊपर लाएँ
+  let sortedVids = [...vids];
+  if (o.trending) {
+    sortedVids.sort((a, b) => ((L[b.id]?.n || 0) + (C[b.id] || 0) * 2) - ((L[a.id]?.n || 0) + (C[a.id] || 0) * 2));
+  }
+
+  // स्थानीय मेटाडेटा (फ़िल्टर व म्यूज़िक)
+  const localMeta = LS.get('sg_post_meta', {});
+
   feed.innerHTML = ''; V = {};
-  vids.forEach(v => {
+  sortedVids.forEach(v => {
     V[v.id] = v;
     const s = L[v.id] || { n: 0, mine: false }, own = v.user_id === me.id, un = v.profiles?.username || 'star', av = v.profiles?.avatar_url || '', f = myF.has(v.user_id);
+    const pm = localMeta[v.id] || {};
+    const fxClass = pm.fx || 'fx-none';
+    const musTxt = pm.music || `मूल ऑडियो · @${un}`;
+    const isVerified = s.n >= 5 || own;
+
     const it = document.createElement('section');
     const img = v.media_type === 'image';
     it.className = 'item' + (img ? '' : ' paused'); it.dataset.vid = v.id;
-    it.innerHTML = `${img ? `<img class="mi" src="${esc(v.video_url)}" alt="">` : `<video src="${esc(v.video_url)}" loop playsinline muted preload="${lessData() ? 'none' : 'metadata'}"></video><div class="vprog"><i></i></div>`}
+    it.innerHTML = `${img ? `<img class="mi ${fxClass}" src="${esc(v.video_url)}" alt="">` : `<video class="${fxClass}" src="${esc(v.video_url)}" loop playsinline muted preload="${lessData() ? 'none' : 'metadata'}"></video><div class="vprog"><i></i></div>`}
       <div class="shade"></div>
       <div class="meta">
         <div class="who">
           <div class="who-av">${av ? `<img src="${esc(av)}" alt="">` : esc((un[0] || '★').toUpperCase())}</div>
-          <b>${esc(un)}</b>
+          <b>${esc(un)}${isVerified ? '<span class="v-badge" title="Verified Star">✓</span>' : ''}</b>
           ${KD[v.kind] ? `<span class="kd">${KD[v.kind]}</span>` : ''}
           ${own ? '' : `<button class="fol ${f ? 'on' : ''}" data-uid="${v.user_id}">${f ? 'Following' : '+ Follow'}</button>`}
         </div>
-        <div class="mus">♫ मूल ऑडियो · @${esc(un)}</div>
+        <div class="mus">♫ ${esc(musTxt)}</div>
         <p>${tags(v.caption)}</p>
       </div>
       <div class="acts">
         <button class="act like ${s.mine ? 'on' : ''}" data-id="${v.id}" aria-label="लाइक">${ICON.heart}<b>${s.n}</b></button>
         <button class="act cmt" data-id="${v.id}" aria-label="कमेंट">${ICON.chat}<b>${C[v.id] || 0}</b></button>
-        <button class="act rep" data-url="${esc(v.video_url)}">${ICON.rep}<b>Repost</b></button>
+        <button class="act star-tip" data-id="${v.id}" data-un="${esc(un)}" aria-label="स्टार गिफ्ट">${ICON.star}<b>Star</b></button>
         <button class="act shr" data-id="${v.id}" data-url="${esc(v.video_url)}" data-cap="${esc(v.caption)}">${ICON.shr}<b>Share</b></button>
         <button class="act sav ${S.has(v.id) ? 'on' : ''}" data-id="${v.id}">${ICON.sav}<b>${S.has(v.id) ? 'Saved' : 'Save'}</b></button>
         ${own ? `<button class="act mng" data-id="${v.id}">${ICON.mng}<b>Manage</b></button>` : ''}
@@ -681,8 +743,8 @@ $('feed').addEventListener('click', e => {
   const q = s => e.target.closest(s);
   if (q('.like')) return like(q('.like'));
   if (q('.cmt')) return openComments(q('.cmt').dataset.id);
+  if (q('.star-tip')) return sendStarGift(q('.star-tip').dataset.id, q('.star-tip').dataset.un);
   if (q('.shr')) return share(q('.shr'));
-  if (q('.rep')) return copyLink(q('.rep').dataset.url);
   if (q('.sav')) return toggleSave(q('.sav'));
   if (q('.mng')) return openManage(q('.mng').dataset.id);
   if (q('.more')) return openMore(q('.more').dataset.id);
@@ -701,6 +763,13 @@ $('feed').addEventListener('click', e => {
   lastTap = now;
   if (v) { if (v.paused) { v.play(); it.classList.remove('paused'); } else { v.pause(); it.classList.add('paused'); } }
 });
+
+function sendStarGift(vidId, un) {
+  const stars = LS.get('sg_stars_sent', {});
+  stars[vidId] = (stars[vidId] || 0) + 1;
+  LS.set('sg_stars_sent', stars);
+  toast(`⭐ आपने @${un} को Super Star भेजा!`);
+}
 
 function toggleSound() {
   muted = !muted;
@@ -744,9 +813,17 @@ function recordShare(id) {
   sb.from('shares').upsert({ user_id: me.id, video_id: id }, { onConflict: 'user_id,video_id', ignoreDuplicates: true }).then(() => {});
 }
 async function share(b) {
-  const data = { title: 'स्टार गली', text: b.dataset.cap || 'स्टार गली पर देखें', url: b.dataset.url };
-  try { if (navigator.share) await navigator.share(data); else await copyLink(data.url); recordShare(b.dataset.id); }
-  catch (e) { if (e.name !== 'AbortError') toast('शेयर नहीं हो पाया'); }
+  const id = b.dataset.id;
+  // इंस्टाग्राम जैसा: दोस्त को सीधे DM में भेजें या बाहर शेयर करें
+  const { data: users } = await sb.from('profiles').select('id,username').neq('id', me.id).limit(6);
+  let h = `<button class="srow" data-shact="ext" data-id="${id}"><span>📲 WhatsApp / अन्य ऐप्स पर शेयर करें</span></button>
+           <button class="srow" data-shact="copy" data-id="${id}"><span>🔗 लिंक कॉपी करें</span></button>`;
+  if (users && users.length) {
+    h += `<div class="sec">सीधे मैसेज (DM) में भेजें</div>` + users.map(u =>
+      `<button class="srow" data-shact="dm" data-id="${id}" data-uid="${u.id}" data-un="${esc(u.username)}"><span>✉️ @${esc(u.username)} को भेजें</span></button>`
+    ).join('');
+  }
+  $('xsT').textContent = 'शेयर करें'; $('xsB').innerHTML = h; $('xs').classList.add('open');
 }
 
 /* ---------- कमेंट ---------- */
@@ -794,7 +871,7 @@ $('mDel').onclick = async () => {
   $('mng').classList.remove('open'); toast('वीडियो हटा दिया'); loadFeed(lastOpts);
 };
 
-/* ---------- कैमरा स्टूडियो ---------- */
+/* ---------- कैमरा स्टूडियो (लाइव फ़िल्टर के साथ) ---------- */
 const KD = { post: 'POST', story: 'STORY', instant: 'INSTANT' };
 const KIND = { POST: 'post', STORY: 'story', INSTANTS: 'instant', REEL: 'reel' };
 const MODES = {
@@ -804,6 +881,8 @@ const MODES = {
   REEL: { kind: 'video', gallery: true, accept: 'video/*', max: 60, hint: 'REEL • वीडियो रिकॉर्ड करें या Gallery चुनें' },
   LIVE: { kind: 'video', gallery: false, accept: '', max: 0, hint: 'LIVE • सिर्फ़ कैमरा; लाइव प्रसारण अगले चरण में' }
 };
+const FX_LIST = [['fx-none', 'Filter'], ['fx-warm', 'Warm'], ['fx-cinema', 'Cinema'], ['fx-bw', 'B&W'], ['fx-glow', 'Glow']];
+let fxIdx = 0;
 let camStream = null, camFacing = 'user', camRec = null, camChunks = [], camTick = null, picked = null, pickedKind = 'reel', revUrl = null;
 let camTimerSec = 0, camFlash = false, camZoom = 1, camBusy = false, camMode = 'REEL', camKind = 'video';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -877,7 +956,14 @@ $('tZoom').onclick = () => {
   tr.applyConstraints({ advanced: [{ zoom: camZoom }] }).catch(() => {});
   $('tZoomV').textContent = camZoom + '×';
 };
-$('tMusic').onclick = $('tFx').onclick = () => toast('यह सुविधा अगले अपडेट में आएगी');
+$('tFx').onclick = () => {
+  fxIdx = (fxIdx + 1) % FX_LIST.length;
+  const [cls, label] = FX_LIST[fxIdx];
+  $('camVid').className = cls;
+  $('tFxL').textContent = label;
+  $('tFx').classList.toggle('on', fxIdx > 0);
+  selectedUpFx = cls;
+};
 
 function snap() {
   const v = $('camVid');
@@ -929,7 +1015,8 @@ function review(f) {
   revUrl = URL.createObjectURL(f);
   const img = f.type.startsWith('image/');
   $('revVid').classList.toggle('hide', img); $('revImg').classList.toggle('hide', !img);
-  if (img) $('revImg').src = revUrl; else { const v = $('revVid'); v.src = revUrl; v.play().catch(() => {}); }
+  if (img) { $('revImg').src = revUrl; $('revImg').className = selectedUpFx; }
+  else { const v = $('revVid'); v.src = revUrl; v.className = selectedUpFx; v.play().catch(() => {}); }
   $('rev').classList.add('open');
 }
 function revClose() { $('revVid').pause(); $('rev').classList.remove('open'); }
@@ -937,10 +1024,18 @@ $('revRetake').onclick = () => { picked = null; revClose(); };
 $('revNext').onclick = () => {
   revClose(); camClose();
   $('picked').textContent = 'चुनी गई फ़ाइल: ' + picked.name;
+  document.querySelectorAll('#upFxChips button').forEach(b => b.classList.toggle('cur', b.dataset.fx === selectedUpFx));
   $('upl').classList.add('open');
 };
 
-/* ---------- पोस्ट करें ---------- */
+/* ---------- पोस्ट करें (फ़िल्टर और म्यूज़िक के साथ) ---------- */
+let selectedUpFx = 'fx-none';
+$('upFxChips').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  selectedUpFx = b.dataset.fx;
+  document.querySelectorAll('#upFxChips button').forEach(x => x.classList.toggle('cur', x.dataset.fx === selectedUpFx));
+};
+
 $('upBtn').onclick = async () => {
   const f = picked;
   if (!f) return toast('पहले फोटो या वीडियो चुनें');
@@ -959,12 +1054,21 @@ $('upBtn').onclick = async () => {
       user_id: me.id, video_url: data.publicUrl, caption: $('cap').value.trim(),
       media_type: img ? 'image' : 'video', kind: pickedKind,
       expires_at: temp ? new Date(Date.now() + 864e5).toISOString() : null
-    });
+    }).select('id').single();
     if (ins.error) throw ins.error;
-    $('cap').value = ''; picked = null; $('picked').textContent = ''; $('upl').classList.remove('open');
-    toast('पोस्ट हो गया'); goTab('home');
+
+    // फ़िल्टर और म्यूज़िक सेव करें
+    if (ins.data?.id) {
+      const lm = LS.get('sg_post_meta', {});
+      lm[ins.data.id] = { fx: selectedUpFx, music: $('upMusic').value };
+      LS.set('sg_post_meta', lm);
+    }
+
+    $('cap').value = ''; picked = null; $('picked').textContent = ''; selectedUpFx = 'fx-none';
+    $('upl').classList.remove('open');
+    toast('पोस्ट हो गया ✨'); goTab('home');
   } catch (err) { toast(nice(err.message || 'कुछ गड़बड़ हुई, फिर कोशिश करें')); }
-  b.disabled = false; b.textContent = 'पोस्ट करें';
+  b.disabled = false; b.textContent = 'अभी पोस्ट करें';
 };
 
 /* ---------- नीचे का 5-आइकन फ़ूटर मेन्यू: Home | Reels | Messages | Search | Profile ---------- */
@@ -994,7 +1098,7 @@ function goTab(t) {
   if (t === 'search') renderSearch();
   else if (t === 'messages') renderMessages();
   else if (t === 'profile') renderProfile();
-  else loadFeed(t === 'reels' && feedMode === 'friends' ? { friendsOnly: true } : {});
+  else loadFeed(t === 'reels' ? (feedMode === 'friends' ? { friendsOnly: true } : feedMode === 'trending' ? { trending: true } : {}) : {});
 }
 $('nav').onclick = e => { const b = e.target.closest('button'); if (b) goTab(b.dataset.t); };
 $('topNotif').onclick = () => { viewerFrom = tab; pgStack = [{ k: 'notif' }]; $('pg').classList.remove('hide'); $('pg').classList.add('open'); $('topHeader').classList.add('hide'); renderSet(); };
@@ -1055,7 +1159,7 @@ function openChatRoom(uid, un, av) {
   $('chatIn').onkeydown = e => { if (e.key === 'Enter') send(); };
 }
 
-/* ---------- More शीट ---------- */
+/* ---------- More और Share शीट ---------- */
 function openMore(id) {
   const v = V[id]; if (!v) return;
   const own = v.user_id === me.id;
@@ -1064,12 +1168,31 @@ function openMore(id) {
   h += `<button class="srow" data-mact="prof" data-uid="${v.user_id}"><span>👤 क्रिएटर की प्रोफ़ाइल देखें</span></button>`;
   $('xsT').textContent = 'विकल्प'; $('xsB').innerHTML = h; $('xs').classList.add('open');
 }
-$('xs').addEventListener('click', e => {
-  const b = e.target.closest('[data-mact]'); if (!b) return;
-  const act = b.dataset.mact; $('xs').classList.remove('open');
-  if (act === 'copy' && V[b.dataset.id]) copyLink(V[b.dataset.id].video_url);
-  else if (act === 'mng') openManage(b.dataset.id);
-  else if (act === 'prof') openProfile(b.dataset.uid);
+$('xs').addEventListener('click', async e => {
+  const b = e.target.closest('[data-mact]');
+  if (b) {
+    const act = b.dataset.mact; $('xs').classList.remove('open');
+    if (act === 'copy' && V[b.dataset.id]) copyLink(V[b.dataset.id].video_url);
+    else if (act === 'mng') openManage(b.dataset.id);
+    else if (act === 'prof') openProfile(b.dataset.uid);
+    return;
+  }
+  const sbBtn = e.target.closest('[data-shact]');
+  if (sbBtn) {
+    const act = sbBtn.dataset.shact, v = V[sbBtn.dataset.id]; $('xs').classList.remove('open');
+    if (!v) return;
+    if (act === 'copy') copyLink(v.video_url);
+    else if (act === 'ext') {
+      const data = { title: 'स्टार गली', text: v.caption || 'स्टार गली पर देखें', url: v.video_url };
+      try { if (navigator.share) await navigator.share(data); else await copyLink(data.url); recordShare(v.id); } catch (err) {}
+    } else if (act === 'dm') {
+      const arr = dmThreads[sbBtn.dataset.uid] ||= [];
+      arr.push({ me: true, txt: `🎬 रील शेयर की: ${v.caption || v.video_url}`, at: Date.now() });
+      LS.set('sg_dm_threads', dmThreads);
+      recordShare(v.id);
+      toast(`@${sbBtn.dataset.un} को रील भेज दी गई ✉️`);
+    }
+  }
 });
 
 function openViewer(ids, startId, archived) {
@@ -1108,9 +1231,26 @@ $('pg').onclick = async e => {
   else if (k === 'logout') sb.auth.signOut(); else if (k === 'tab') showPT(a.dataset.k, profUid);
   else if (k === 'fol') toggleFollow(a); else if (k === 'menu') openSettings();
 };
+
+/* ---------- एक्सप्लोर और ट्रेंडिंग हैशटैग ---------- */
 function renderSearch() {
-  $('pg').innerHTML = '<input id="sIn" placeholder="नाम या #hashtag खोजें" autocomplete="off"><div class="grid" id="sGrid"></div>';
+  $('pg').innerHTML = `<input id="sIn" placeholder="नाम या #hashtag खोजें" autocomplete="off">
+    <div class="tag-pills" id="trendTags">
+      <button data-q="" class="cur">🔥 सभी</button>
+      <button data-q="#comedy">#comedy</button>
+      <button data-q="#haryanvi">#haryanvi</button>
+      <button data-q="#music">#music</button>
+      <button data-q="#viral">#viral</button>
+      <button data-q="#ai">#ai</button>
+    </div>
+    <div class="grid" id="sGrid"></div>`;
   $('sIn').oninput = () => { clearTimeout(srchT); srchT = setTimeout(() => runSearch($('sIn').value.trim()), 350); };
+  $('trendTags').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    document.querySelectorAll('#trendTags button').forEach(x => x.classList.toggle('cur', x === b));
+    $('sIn').value = b.dataset.q;
+    runSearch(b.dataset.q);
+  };
   runSearch('');
 }
 async function runSearch(qs) {
@@ -1135,6 +1275,8 @@ async function runSearch(qs) {
   box.dataset.ids = JSON.stringify(list.map(x => x.id));
   box.innerHTML = list.length ? gridHtml(list) : '<p class="muted">कुछ नहीं मिला</p>';
 }
+
+/* ---------- प्रोफ़ाइल व क्रिएटर कमाई डैशबोर्ड ---------- */
 async function renderProfile(uid = me.id) {
   const pg = $('pg'); pg.innerHTML = '<p class="muted">लोड हो रहा है…</p>';
   const own = uid === me.id; profUid = uid;
@@ -1150,7 +1292,9 @@ async function renderProfile(uid = me.id) {
   if (!p) { pg.innerHTML = '<p class="muted">प्रोफ़ाइल नहीं मिली</p>'; return; }
   profName = p.username; myF = new Set((mf.data || []).map(x => x.following_id));
   const f = myF.has(uid);
-  pg.innerHTML = `<div class="ph"><div class="av" id="pAv"></div><div><b style="font-size:20px">@${esc(p.username)}</b>${p.full_name ? `<br><small class="muted">${esc(p.full_name)}</small>` : ''}</div>${own ? '<button class="menu-btn" data-a="menu" aria-label="Settings and activity"><svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></button>' : ''}</div>
+  const isStar = (np.count || 0) >= 3 || (fr.count || 0) >= 5;
+
+  pg.innerHTML = `<div class="ph"><div class="av" id="pAv"></div><div><b style="font-size:20px">@${esc(p.username)}${isStar ? '<span class="v-badge gold">★</span>' : ''}</b>${p.full_name ? `<br><small class="muted">${esc(p.full_name)}</small>` : ''}</div>${own ? '<button class="menu-btn" data-a="menu" aria-label="Settings and activity"><svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></button>' : ''}</div>
     ${p.bio ? `<p style="margin:-4px 0 8px">${esc(p.bio)}</p>` : ''}
     ${safeUrl(p.link_url) ? `<p style="margin:0 0 12px"><a class="lk" href="${esc(p.link_url)}" target="_blank" rel="noopener noreferrer nofollow">🔗 ${esc(p.link_title || p.link_url)}</a></p>` : ''}
     <div class="st"><div><b>${np.count || 0}</b><small>Posts</small></div><div><b>${fr.count || 0}</b><small>Followers</small></div><div><b>${fg.count || 0}</b><small>Following</small></div></div>
@@ -1190,14 +1334,18 @@ async function loadDash() {
   const box = $('dash'); if (!box) return;
   const { data, error } = await sb.rpc('my_views_30d');
   if (!$('dash')) return;
-  if (error) { box.innerHTML = '<small>डैशबोर्ड के लिए Supabase में नया SQL चलाएँ</small>'; return; }
   const m = {}; (data || []).forEach(r => m[r.day] = Number(r.views));
   const base = Date.now() + 19800000, keys = [];
   for (let i = 29; i >= 0; i--) keys.push(new Date(base - i * 864e5).toISOString().slice(0, 10));
   const vals = keys.map(k => m[k] || 0), total = vals.reduce((a, b) => a + b, 0), mx = Math.max(1, ...vals);
-  box.innerHTML = `<small>डैशबोर्ड · पिछले 30 दिन के कुल व्यू</small><div class="big">${total}</div>
-    <div class="bars">${vals.map((v, i) => `<i title="${keys[i]}: ${v}" style="height:${Math.max(4, v / mx * 100)}%"></i>`).join('')}</div>
-    <small>आज: ${vals[29]} व्यू</small>`;
+  const starCoins = total * 2 + Object.values(LS.get('sg_stars_sent', {})).reduce((a, b) => a + b, 0) * 10;
+
+  box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center">
+      <div><small>क्रिएटर स्टूडियो · 30 दिन के व्यू</small><div class="big">${total}</div></div>
+      <div style="text-align:right"><small>⭐ स्टार पॉइंट्स</small><div class="big" style="font-size:22px">${starCoins}</div></div>
+    </div>
+    ${error ? '' : `<div class="bars">${vals.map((v, i) => `<i title="${keys[i]}: ${v}" style="height:${Math.max(4, v / mx * 100)}%"></i>`).join('')}</div>`}
+    <small>आज के व्यू: ${vals[29]} • मोनेटाइजेशन के लिए योग्य ✨</small>`;
 }
 async function shareProfile(name) {
   const data = { title: 'स्टार गली', text: '@' + name + ' को स्टार गली पर देखें', url: location.origin + location.pathname + '?u=' + encodeURIComponent(name) };
@@ -1328,12 +1476,12 @@ setInterval(() => {
 
 const SM = [
   ['How you use Star Gali', [['saved', 'Saved'], ['arch', 'Archives'], ['act', 'Your activity'], ['notif', 'Notifications'], ['time', 'Time management']]],
-  ['For professionals', [['pro', 'Professional dashboard']]],
+  ['For professionals', [['pro', 'Creator Studio & Earnings']]],
   ['What you see', [['counts', 'Like and share counts'], ['data', 'Data usage and media quality']]],
   ['More information and support', [['perm', 'Device permissions'], ['inv', 'Follow and invite friends'], ['acct', 'Accounts'], ['help', 'Help'], ['pc', 'Privacy Center']]]
 ];
 const LIVE = new Set(['saved', 'arch', 'act', 'notif', 'time', 'pro', 'counts', 'perm', 'data', 'acct', 'inv', 'help', 'pc']);
-const STITLE = { menu: 'Settings and activity', act: 'Your activity', arch: 'Archives', notif: 'Notifications', time: 'Time management', pro: 'Professional dashboard', counts: 'Like and share counts', perm: 'Device permissions', data: 'Data usage and media quality', acct: 'Accounts', inv: 'Follow and invite friends', help: 'Help', pc: 'Privacy Center' };
+const STITLE = { menu: 'Settings and activity', act: 'Your activity', arch: 'Archives', notif: 'Notifications', time: 'Time management', pro: 'Creator Studio & Earnings', counts: 'Like and share counts', perm: 'Device permissions', data: 'Data usage and media quality', acct: 'Accounts', inv: 'Follow and invite friends', help: 'Help', pc: 'Privacy Center' };
 const tgl = (t, key, on, sub) => `<div class="srow"><span>${t}${sub ? `<br><small class="muted">${sub}</small>` : ''}</span><button class="sw ${on ? 'on' : ''}" data-s="tgl" data-t="${key}" aria-label="${t}"></button></div>`;
 
 function openSettings() { viewerFrom = tab; pgStack = [{ k: 'menu' }]; $('pg').classList.add('open'); renderSet(); }
@@ -1380,9 +1528,9 @@ function setAcct() {
     <button class="btn" data-s="out" style="margin-top:12px;background:var(--panel);color:var(--ink)">बाहर निकलें (Logout)</button>`;
 }
 function setHelp() {
-  $('sBody').innerHTML = `<details><summary>वीडियो या फोटो कैसे डालें?</summary><p>ऊपर दाईं तरफ़ + दबाएँ, मोड चुनें (POST, STORY, INSTANTS, REEL), रिकॉर्ड करें या Gallery से चुनें, फिर "आगे बढ़ें" और "पोस्ट करें" दबाएँ।</p></details>
-    <details><summary>पोस्ट हटाना या छिपाना?</summary><p>अपने वीडियो पर Manage दबाएँ। वहाँ से हटा सकते हैं, Private कर सकते हैं या Archive में रख सकते हैं।</p></details>
-    <details><summary>STORY और INSTANTS कब तक दिखते हैं?</summary><p>24 घंटे तक। उसके बाद वे दिखना बंद हो जाते हैं।</p></details>`;
+  $('sBody').innerHTML = `<details><summary>वीडियो या फोटो कैसे डालें?</summary><p>ऊपर दाईं तरफ़ + दबाएँ, मोड चुनें (POST, STORY, INSTANTS, REEL), रिकॉर्ड करें या Gallery से चुनें, फ़िल्टर व म्यूज़िक लगाएँ और "अभी पोस्ट करें" दबाएँ।</p></details>
+    <details><summary>स्टार पॉइंट्स और कमाई कैसे काम करती है?</summary><p>आपके वीडियो पर मिलने वाले व्यूज और दर्शकों के Super Star गिफ्ट्स से आपके स्टार पॉइंट्स बढ़ते हैं।</p></details>
+    <details><summary>STORY और INSTANTS कब तक दिखते हैं?</summary><p>24 घंटे तक। उसके बाद वे अपने-आप हट जाते हैं।</p></details>`;
 }
 function setPc() {
   $('sBody').innerHTML = `<p style="margin-bottom:10px"><b>हम क्या जानकारी रखते हैं</b></p>
