@@ -42,30 +42,35 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
 /* मुख्य ऐप लेआउट */
 #app{height:100%;position:relative;background:#000}
 
-/* टॉप हेडर और स्टोरी बार (Instagram Style) */
+/* टॉप हेडर (Instagram Reels + Home Style) */
 #topHeader{
   position:absolute;top:0;left:0;right:0;z-index:5;
   padding:calc(8px + env(safe-area-inset-top)) 14px 8px;
-  background:linear-gradient(rgba(15,10,36,.85) 0%, rgba(15,10,36,.4) 65%, transparent 100%);
+  background:linear-gradient(rgba(0,0,0,.78) 0%, rgba(0,0,0,.35) 65%, transparent 100%);
   pointer-events:none;
 }
 #topHeader > *{pointer-events:auto}
-.top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.brand-txt{font-size:22px;font-weight:800;color:var(--gold);text-shadow:0 2px 8px rgba(0,0,0,.6);letter-spacing:.5px}
-.top-icons{display:flex;align-items:center;gap:10px}
-.icon-btn{width:40px;height:40px;border-radius:50%;background:rgba(28,20,66,.75);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);display:grid;place-items:center;position:relative;cursor:pointer}
-.icon-btn svg{width:22px;height:22px;fill:#fff}
-#add{background:var(--gold);color:var(--bg);font-size:28px;font-weight:800;border:0;box-shadow:0 4px 12px rgba(255,182,39,.4)}
+.top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;min-height:38px}
+.top-left-add{font-size:32px;font-weight:500;line-height:1;color:#fff;width:36px;height:36px;display:grid;place-items:center;cursor:pointer;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+.reels-tabs{display:flex;align-items:center;gap:18px;font-size:18px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+.reels-tabs button{color:rgba(255,255,255,.7);cursor:pointer;display:flex;align-items:center;gap:5px;transition:color .15s}
+.reels-tabs button.cur{color:#fff}
+.friends-av-stack{display:inline-flex;align-items:center}
+.friends-av-stack span{width:20px;height:20px;border-radius:50%;background:var(--gold);color:var(--bg);font-size:11px;font-weight:800;display:grid;place-items:center;border:1.5px solid #000;margin-left:-6px;overflow:hidden}
+.friends-av-stack span:first-child{margin-left:0}
+.top-icons{display:flex;align-items:center;gap:8px}
+.icon-btn{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);display:grid;place-items:center;position:relative;cursor:pointer}
+.icon-btn svg{width:20px;height:20px;fill:#fff}
 
 /* स्टोरीज़ ट्रे */
 #storiesBar{display:flex;gap:12px;overflow-x:auto;padding:4px 2px;scrollbar-width:none}
 #storiesBar::-webkit-scrollbar{display:none}
-.st-item{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:64px;cursor:pointer}
-.st-ring{width:60px;height:60px;border-radius:50%;padding:2.5px;background:var(--ig-grad);display:grid;place-items:center;position:relative}
-.st-ring.add-st{background:var(--line)}
-.st-ring img, .st-ring .st-init{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid var(--bg);background:var(--panel);display:grid;place-items:center;font-weight:800;font-size:20px;color:var(--gold)}
-.st-plus{position:absolute;right:0;bottom:0;width:20px;height:20px;border-radius:50%;background:var(--gold);color:var(--bg);font-weight:800;font-size:15px;display:grid;place-items:center;border:2px solid var(--bg)}
-.st-name{font-size:11px;color:#fff;max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 3px #000}
+.st-item{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:62px;cursor:pointer}
+.st-ring{width:58px;height:58px;border-radius:50%;padding:2.5px;background:var(--ig-grad);display:grid;place-items:center;position:relative}
+.st-ring.add-st{background:rgba(255,255,255,.25)}
+.st-ring img, .st-ring .st-init{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #000;background:var(--panel);display:grid;place-items:center;font-weight:800;font-size:19px;color:var(--gold)}
+.st-plus{position:absolute;right:0;bottom:0;width:19px;height:19px;border-radius:50%;background:var(--gold);color:var(--bg);font-weight:800;font-size:14px;display:grid;place-items:center;border:2px solid #000}
+.st-name{font-size:11px;color:#fff;max-width:62px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 3px #000}
 
 /* रील्स फ़ीड */
 #feed{height:100%;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
@@ -84,28 +89,28 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
 }
 
 /* वीडियो प्रोग्रेस बार */
-.vprog{position:absolute;left:0;right:0;bottom:calc(78px + env(safe-area-inset-bottom));height:2.5px;background:rgba(255,255,255,.25);z-index:4;pointer-events:none}
-.vprog i{display:block;height:100%;width:0%;background:var(--gold);transition:width .1s linear}
+.vprog{position:absolute;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));height:2px;background:rgba(255,255,255,.25);z-index:4;pointer-events:none}
+.vprog i{display:block;height:100%;width:0%;background:#fff;transition:width .1s linear}
 
 .shade{position:absolute;left:0;right:0;bottom:0;height:48%;background:linear-gradient(transparent,rgba(0,0,0,.85));pointer-events:none}
-.meta{position:absolute;left:16px;right:78px;bottom:calc(92px + env(safe-area-inset-bottom));text-shadow:0 1px 4px rgba(0,0,0,.9)}
+.meta{position:absolute;left:16px;right:74px;bottom:calc(76px + env(safe-area-inset-bottom));text-shadow:0 1px 4px rgba(0,0,0,.9)}
 .who{display:flex;align-items:center;gap:8px;margin-bottom:4px}
 .who-av{width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:15px;overflow:hidden;border:1.5px solid #fff;flex-shrink:0}
 .who-av img{width:100%;height:100%;object-fit:cover}
-.who b{font-size:17px;cursor:pointer}
+.who b{font-size:16px;cursor:pointer}
 .fol{border:1.5px solid rgba(255,255,255,.85);border-radius:8px;padding:1px 12px;font-weight:700;font-size:13px;background:rgba(0,0,0,.35);backdrop-filter:blur(4px);cursor:pointer}
 .fol.on{background:var(--gold);color:var(--bg);border-color:var(--gold);text-shadow:none}
-.mus{margin:4px 0;font-size:13px;opacity:.9;display:flex;align-items:center;gap:6px}
-.meta p{font-size:14.5px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.mus{margin:3px 0;font-size:12.5px;opacity:.9;display:flex;align-items:center;gap:6px}
+.meta p{font-size:14.5px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .ht{color:var(--gold);font-weight:700}
 
 /* दाईं तरफ़ के एक्शन बटन */
-.acts{position:absolute;right:8px;bottom:calc(94px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:12px}
-.act{position:relative;min-width:50px;display:flex;flex-direction:column;align-items:center;font-size:12px;font-weight:700;text-shadow:0 1px 4px #000;cursor:pointer;transition:transform .12s}
+.acts{position:absolute;right:8px;bottom:calc(74px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:12px}
+.act{position:relative;min-width:48px;display:flex;flex-direction:column;align-items:center;font-size:12px;font-weight:700;text-shadow:0 1px 4px #000;cursor:pointer;transition:transform .12s}
 .act:active{transform:scale(.88)}
-.act svg{width:30px;height:30px;fill:#fff;filter:drop-shadow(0 2px 4px rgba(0,0,0,.7))}
+.act svg{width:28px;height:28px;fill:#fff;filter:drop-shadow(0 2px 4px rgba(0,0,0,.7))}
 .like.on svg{fill:var(--pink)}.sav.on svg{fill:var(--gold)}
-.snd.off::after{content:'';position:absolute;left:11px;top:13px;width:28px;height:3px;background:#fff;transform:rotate(45deg);box-shadow:0 0 0 1.5px #000}
+.snd.off::after{content:'';position:absolute;left:10px;top:12px;width:28px;height:3px;background:#fff;transform:rotate(45deg);box-shadow:0 0 0 1.5px #000}
 
 .empty{height:100%;display:grid;place-items:center;text-align:center;color:var(--muted);padding:30px;font-size:17px}
 
@@ -122,22 +127,50 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
 #toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:50;max-width:90%;text-align:center;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;padding:8px 18px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.5);opacity:0;transition:opacity .2s;pointer-events:none}
 #toast.show{opacity:1}
 
-/* नीचे का नेविगेशन बार */
-#nav{position:absolute;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));height:60px;z-index:6;display:flex;justify-content:space-around;align-items:center;padding:0 8px;border-radius:30px;background:rgba(15,10,36,.92);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);box-shadow:0 8px 24px rgba(0,0,0,.6)}
-#nav button{width:64px;height:44px;border-radius:22px;display:grid;place-items:center;cursor:pointer;transition:background .2s}
-#nav button.cur{background:rgba(255,182,39,.18)}
-#nav button.cur svg{fill:var(--gold)}
+/* नीचे का 5-आइकन फ़ूटर नेविगेशन बार (Instagram Footer Style) */
+#nav{
+  position:absolute;left:0;right:0;bottom:0;
+  height:calc(62px + env(safe-area-inset-bottom));
+  padding:4px 8px env(safe-area-inset-bottom);
+  z-index:6;
+  display:flex;justify-content:space-around;align-items:center;
+  background:#070709;
+  border-top:1px solid rgba(255,255,255,.12);
+}
+#nav button{
+  width:58px;height:40px;border-radius:20px;
+  display:grid;place-items:center;cursor:pointer;
+  position:relative;transition:background .2s, transform .1s;
+}
+#nav button:active{transform:scale(.92)}
+#nav button.cur{background:rgba(255,255,255,.16)}
 #nav svg{width:25px;height:25px;fill:#fff}
-.nav-av{width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:14px;overflow:hidden;border:1.5px solid transparent}
-#nav button.cur .nav-av{border-color:var(--gold)}
+.nav-av{width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:14px;overflow:hidden;border:2px solid transparent}
+#nav button.cur .nav-av{border-color:#fff}
+.msg-dot::after{content:'';position:absolute;top:7px;right:13px;width:9px;height:9px;border-radius:50%;background:#FF3040;border:1.5px solid #070709}
 
-/* सर्च, प्रोफ़ाइल और सेटिंग पेज */
-#pg{position:absolute;inset:0;z-index:2;overflow-y:auto;background:var(--bg);padding:calc(14px + env(safe-area-inset-top)) 14px calc(92px + env(safe-area-inset-bottom))}
+/* सर्च, मैसेज, प्रोफ़ाइल और सेटिंग पेज */
+#pg{position:absolute;inset:0;z-index:2;overflow-y:auto;background:var(--bg);padding:calc(14px + env(safe-area-inset-top)) 14px calc(76px + env(safe-area-inset-bottom))}
 #pg input{margin-bottom:12px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
 .gc{position:relative;aspect-ratio:9/16;background:#111;overflow:hidden;border-radius:6px;cursor:pointer}
 .gc video,.gc img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .gc-badge{position:absolute;top:6px;right:6px;font-size:12px;text-shadow:0 1px 3px #000}
+
+/* डायरेक्ट मैसेज (DM) पेज स्टाइल */
+.dm-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.dm-row{display:flex;align-items:center;gap:12px;padding:10px 6px;border-bottom:1px solid rgba(255,255,255,.08);cursor:pointer}
+.dm-row:active{background:rgba(255,255,255,.05)}
+.dm-av{width:48px;height:48px;border-radius:50%;background:var(--panel-light);color:var(--gold);display:grid;place-items:center;font-weight:800;font-size:19px;overflow:hidden;flex-shrink:0;border:1.5px solid var(--line)}
+.dm-av img{width:100%;height:100%;object-fit:cover}
+.dm-info{flex:1;min-width:0}
+.dm-info b{display:block;font-size:15.5px}
+.dm-info small{display:block;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-box{display:flex;flex-direction:column;height:calc(100dvh - 150px)}
+.chat-msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:8px 0}
+.bbl{max-width:78%;padding:9px 14px;border-radius:18px;font-size:15px;line-height:1.35;word-break:break-word}
+.bbl.me{align-self:flex-end;background:var(--gold);color:var(--bg);font-weight:600;border-bottom-right-radius:4px}
+.bbl.them{align-self:flex-start;background:var(--panel-light);color:var(--ink);border-bottom-left-radius:4px}
 
 .ph{display:flex;align-items:center;gap:14px;margin:6px 0 14px}
 .av{width:72px;height:72px;border-radius:50%;background:var(--gold);color:var(--bg);display:grid;place-items:center;font-size:30px;font-weight:800;overflow:hidden;flex-shrink:0;border:2px solid var(--gold)}
@@ -222,11 +255,10 @@ details{border-bottom:1px solid var(--line);padding:12px 4px}summary{font-weight
 .st-media{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .st-cap{position:absolute;left:16px;right:16px;bottom:calc(30px + env(safe-area-inset-bottom));text-align:center;background:rgba(0,0,0,.55);padding:8px 14px;border-radius:12px;font-size:15px;z-index:3}
 
-.acts{gap:10px}.act svg{width:29px;height:29px}
 .loc{font-size:12.5px;margin:2px 0;color:#ffe6a3}.fr{font-size:12.5px;margin-top:4px;opacity:.95}
 .mn{color:var(--gold);font-weight:700;cursor:pointer}
 .badge-close{background:#2FBF71;color:#fff}
-.ndot{position:relative}.ndot::after{content:'';position:absolute;top:4px;right:12px;width:10px;height:10px;border-radius:50%;background:var(--pink);border:2px solid var(--bg)}
+.ndot{position:relative}.ndot::after{content:'';position:absolute;top:6px;right:13px;width:9px;height:9px;border-radius:50%;background:var(--pink);border:1.5px solid #070709}
 body.tablet #app{max-width:480px;margin:0 auto;box-shadow:0 0 0 1px var(--line)}
 body.tv .act svg{width:44px;height:44px}body.tv .act{font-size:16px}body.tv #nav{height:84px}
 body.hc{--muted:#EDE8FF;--line:#9A8CF0;--panel:#0B0626}
@@ -244,19 +276,22 @@ body.rm *{transition:none!important;animation:none!important;scroll-behavior:aut
   <p id="msg"></p>
   <button class="btn" id="aBtn"></button>
   <button class="link" id="aSw"></button>
-  <small class="tag" style="opacity:.6">Star Gali Pro • v11</small>
+  <small class="tag" style="opacity:.6">Star Gali Pro • v12</small>
 </div>
 
 <div id="app" class="hide">
-  <!-- इंस्टाग्राम जैसा टॉप बार और स्टोरीज़ ट्रे -->
+  <!-- इंस्टाग्राम जैसा टॉप बार (Left +, Center Reels/Friends, Right Bell) -->
   <div id="topHeader">
     <div class="top-bar">
-      <span class="brand-txt">स्टार गली</span>
+      <button class="top-left-add" id="add" aria-label="नया पोस्ट">+</button>
+      <div class="reels-tabs" id="feedFilterTabs">
+        <button data-f="all" class="cur">Reels <small style="font-size:12px">⌄</small></button>
+        <button data-f="friends">Friends <span class="friends-av-stack" id="frStack"><span>★</span><span>★</span></span></button>
+      </div>
       <div class="top-icons">
         <button class="icon-btn" id="topNotif" aria-label="सूचनाएँ">
           <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
         </button>
-        <button class="icon-btn" id="add" aria-label="नया पोस्ट">+</button>
       </div>
     </div>
     <div id="storiesBar"></div>
@@ -265,11 +300,23 @@ body.rm *{transition:none!important;animation:none!important;scroll-behavior:aut
   <div id="feed"></div>
   <div id="pg" class="hide"></div>
 
+  <!-- नीचे का 5-आइकन फ़ूटर नेविगेशन बार (Home | Reels | Messages | Search | Profile) -->
   <nav id="nav">
-    <button data-t="home" class="cur" aria-label="होम"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></button>
-    <button data-t="search" aria-label="खोजें"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></button>
-    <button data-t="saved" aria-label="Saved"><svg viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg></button>
-    <button data-t="profile" aria-label="प्रोफ़ाइल"><span class="nav-av" id="navMe">★</span></button>
+    <button data-t="home" aria-label="होम">
+      <svg viewBox="0 0 24 24"><path d="M12 3L2 11.2h2.8V20h5.4v-5.5h3.6V20h5.4v-8.8H22L12 3zm5.2 15h-1.4v-5.5H8.2V18H6.8V9.6L12 5.4l5.2 4.2V18z"/></svg>
+    </button>
+    <button data-t="reels" class="cur" aria-label="रील्स">
+      <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM10 8v8l6-4-6-4z"/></svg>
+    </button>
+    <button data-t="messages" class="msg-dot" aria-label="मैसेज">
+      <svg viewBox="0 0 24 24"><path d="M21.9 3.1c-.2-.2-.5-.3-.8-.2L2.6 9.5c-.3.1-.6.4-.6.8 0 .3.2.7.5.8l7.3 3.2 3.2 7.3c.1.3.4.5.8.5h.1c.3 0 .6-.2.8-.6L22.1 4c.1-.3 0-.7-.2-.9zm-8.2 15.6l-2.3-5.2 6.8-6.8-8.3 5.3-5.2-2.3 14.8-5.3-5.8 14.3z"/></svg>
+    </button>
+    <button data-t="search" aria-label="खोजें">
+      <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+    </button>
+    <button data-t="profile" aria-label="प्रोफ़ाइल">
+      <span class="nav-av" id="navMe">★</span>
+    </button>
   </nav>
 </div>
 
@@ -413,7 +460,7 @@ sb.auth.onAuthStateChange((_e, s) => setTimeout(() => { me = s?.user || null; sh
 function show() {
   $('auth').classList.toggle('hide', !!me);
   $('app').classList.toggle('hide', !me);
-  if (me && shownUid !== me.id) { shownUid = me.id; loadMe(); goTab('home'); openDeepLink(); }
+  if (me && shownUid !== me.id) { shownUid = me.id; loadMe(); goTab('reels'); openDeepLink(); }
   if (!me) { shownUid = null; $('feed').innerHTML = ''; }
 }
 
@@ -421,6 +468,8 @@ function show() {
 let storyGroups = [];
 async function loadStoriesBar() {
   const bar = $('storiesBar'); if (!bar) return;
+  if (tab !== 'home') { bar.classList.add('hide'); return; }
+  bar.classList.remove('hide');
   const nowIso = new Date().toISOString();
   const { data } = await sb.from('videos')
     .select('id,video_url,caption,user_id,media_type,created_at,profiles!videos_user_id_fkey(username,avatar_url)')
@@ -504,7 +553,15 @@ function closeStoryViewer() {
 }
 $('stClose').onclick = closeStoryViewer;
 
-/* ---------- फ़ीड ---------- */
+/* ---------- फ़ीड (Reels / Friends / Home) ---------- */
+let feedMode = 'all';
+$('feedFilterTabs').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  feedMode = b.dataset.f;
+  document.querySelectorAll('#feedFilterTabs button').forEach(x => x.classList.toggle('cur', x.dataset.f === feedMode));
+  loadFeed(feedMode === 'friends' ? { friendsOnly: true } : {});
+};
+
 const io = new IntersectionObserver(es => es.forEach(e => {
   const it = e.target, v = it.querySelector('video');
   clearTimeout(it._vt);
@@ -525,9 +582,19 @@ async function loadFeed(o = {}) {
   if (!o.saved && !o.ids) loadStoriesBar();
   const feed = $('feed');
   feed.innerHTML = '<div class="empty">लोड हो रहा है…</div>';
+
+  const fl = await sb.from('follows').select('following_id').eq('follower_id', me.id).eq('status', 'accepted');
+  myF = new Set((fl.data || []).map(x => x.following_id));
+
   let q = sb.from('videos')
     .select('id,video_url,caption,user_id,is_public,archived,media_type,kind,profiles!videos_user_id_fkey(username,avatar_url)')
     .order('created_at', { ascending: false }).limit(30);
+
+  if (o.friendsOnly) {
+    const fList = [...myF];
+    if (!fList.length) { feed.innerHTML = '<div class="empty">अभी आपने किसी को Follow नहीं किया है।<br>Reels में जाकर लोगों को Follow करें।</div>'; return; }
+    q = q.in('user_id', fList);
+  }
   if (o.saved) {
     const r = await sb.from('saves').select('video_id').eq('user_id', me.id);
     const sids = (r.data || []).map(x => x.video_id);
@@ -540,14 +607,12 @@ async function loadFeed(o = {}) {
   if (error) { feed.innerHTML = `<div class="empty">${esc(error.message)}</div>`; return; }
   if (!vids.length) { feed.innerHTML = '<div class="empty">अभी कोई वीडियो नहीं है।<br>ऊपर + दबाकर पहला वीडियो डालें।</div>'; return; }
   const ids = vids.map(v => v.id);
-  const [lk, cm, sv, fl] = await Promise.all([
+  const [lk, cm, sv] = await Promise.all([
     sb.from('likes').select('video_id,user_id').in('video_id', ids),
     sb.from('comments').select('video_id').in('video_id', ids),
-    sb.from('saves').select('video_id').in('video_id', ids),
-    sb.from('follows').select('following_id').eq('follower_id', me.id).eq('status', 'accepted')
+    sb.from('saves').select('video_id').in('video_id', ids)
   ]);
   const L = {}, C = {}, S = new Set((sv.data || []).map(x => x.video_id));
-  myF = new Set((fl.data || []).map(x => x.following_id));
   (lk.data || []).forEach(l => { const s = L[l.video_id] ||= { n: 0, mine: false }; s.n++; if (l.user_id === me.id) s.mine = true; });
   (cm.data || []).forEach(c => C[c.video_id] = (C[c.video_id] || 0) + 1);
   feed.innerHTML = ''; V = {};
@@ -877,13 +942,13 @@ $('upBtn').onclick = async () => {
     });
     if (ins.error) throw ins.error;
     $('cap').value = ''; picked = null; $('picked').textContent = ''; $('upl').classList.remove('open');
-    toast('पोस्ट हो गया'); goTab('home'); if (window.xPostDone) xPostDone(data.publicUrl);
+    toast('पोस्ट हो गया'); goTab('reels'); if (window.xPostDone) xPostDone(data.publicUrl);
   } catch (err) { toast(nice(err.message || 'कुछ गड़बड़ हुई, फिर कोशिश करें')); }
   b.disabled = false; b.textContent = 'पोस्ट करें';
 };
 
-/* ---------- नीचे का मेन्यू: होम / खोज / Saved / प्रोफ़ाइल ---------- */
-let tab = 'home', myName = '', myBio = '', myAvatar = '', viewerFrom = 'home', srchT, profUid = null, profName = '', myFull = '', myLT = '', myLU = '';
+/* ---------- नीचे का 5-आइकन फ़ूटर मेन्यू: Home | Reels | Messages | Search | Profile ---------- */
+let tab = 'reels', myName = '', myBio = '', myAvatar = '', viewerFrom = 'reels', srchT, profUid = null, profName = '', myFull = '', myLT = '', myLU = '';
 const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
 const setAv = (el, url, name) => { el.innerHTML = url ? `<img src="${esc(url)}" alt="">` : esc((name?.[0] || '★').toUpperCase()); };
 const paintMe = () => setAv($('navMe'), myAvatar, myName);
@@ -896,15 +961,74 @@ async function loadMe() {
 function goTab(t) {
   tab = t;
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('cur', b.dataset.t === t));
-  const page = t === 'search' || t === 'profile';
+  const isFeed = t === 'home' || t === 'reels';
   $('feed').classList.remove('open'); $('pg').classList.remove('open'); pgStack = [];
-  $('pg').classList.toggle('hide', !page); $('feed').classList.toggle('hide', page);
-  $('topHeader').classList.toggle('hide', t !== 'home');
-  if (t === 'search') renderSearch(); else if (t === 'profile') renderProfile();
-  else loadFeed(t === 'saved' ? { saved: true } : {});
+  $('pg').classList.toggle('hide', isFeed);
+  $('feed').classList.toggle('hide', !isFeed);
+  $('topHeader').classList.toggle('hide', !isFeed);
+  $('storiesBar').classList.toggle('hide', t !== 'home');
+  if (t === 'search') renderSearch();
+  else if (t === 'messages') renderMessages();
+  else if (t === 'profile') renderProfile();
+  else loadFeed(feedMode === 'friends' ? { friendsOnly: true } : {});
 }
 $('nav').onclick = e => { const b = e.target.closest('button'); if (b) goTab(b.dataset.t); };
 $('topNotif').onclick = () => { viewerFrom = tab; pgStack = [{ k: 'notif' }]; $('pg').classList.remove('hide'); $('pg').classList.add('open'); $('topHeader').classList.add('hide'); renderSet(); };
+
+/* ---------- डायरेक्ट मैसेज (Messages Tab) ---------- */
+let dmThreads = LS.get('sg_dm_threads', {});
+async function renderMessages() {
+  const pg = $('pg');
+  pg.innerHTML = `<div class="dm-head"><h1>मैसेज (Direct)</h1><button class="btn" id="newDmBtn" style="width:auto;padding:6px 14px;font-size:14px">+ नया संदेश</button></div>
+    <input id="dmSearch" placeholder="दोस्तों को खोजें…" autocomplete="off">
+    <div id="dmList"><p class="muted">लोड हो रहा है…</p></div>`;
+
+  const { data: users } = await sb.from('profiles').select('id,username,full_name,avatar_url').neq('id', me.id).limit(30);
+  const listEl = $('dmList'); if (!listEl) return;
+
+  const paintList = (q = '') => {
+    const filtered = (users || []).filter(u => !q || u.username.toLowerCase().includes(q) || (u.full_name || '').toLowerCase().includes(q));
+    listEl.innerHTML = filtered.map(u => {
+      const msgs = dmThreads[u.id] || [];
+      const last = msgs.length ? msgs[msgs.length - 1].txt : 'संदेश भेजने के लिए टैप करें';
+      return `<div class="dm-row" data-dmuid="${u.id}" data-dmun="${esc(u.username)}" data-dmav="${esc(u.avatar_url || '')}">
+        <div class="dm-av">${u.avatar_url ? `<img src="${esc(u.avatar_url)}" alt="">` : esc((u.username[0] || '★').toUpperCase())}</div>
+        <div class="dm-info"><b>@${esc(u.username)}</b><small>${esc(last)}</small></div>
+        <span class="muted">›</span>
+      </div>`;
+    }).join('') || '<p class="muted">कोई यूज़र नहीं मिला</p>';
+  };
+  paintList();
+  $('dmSearch').oninput = e => paintList(e.target.value.trim().toLowerCase());
+  $('newDmBtn').onclick = () => $('dmSearch').focus();
+  listEl.onclick = e => {
+    const r = e.target.closest('[data-dmuid]');
+    if (r) openChatRoom(r.dataset.dmuid, r.dataset.dmun, r.dataset.dmav);
+  };
+}
+
+function openChatRoom(uid, un, av) {
+  const pg = $('pg');
+  const msgs = dmThreads[uid] || [{ me: false, txt: 'नमस्ते! स्टार गली पर जुड़ने के लिए धन्यवाद 👋' }];
+  pg.innerHTML = `<div class="sh"><button id="dmBack">←</button><div class="who-av">${av ? `<img src="${esc(av)}" alt="">` : esc((un[0] || '★').toUpperCase())}</div><h1>@${esc(un)}</h1></div>
+    <div class="chat-box">
+      <div class="chat-msgs" id="chatMsgs">${msgs.map(m => `<div class="bbl ${m.me ? 'me' : 'them'}">${esc(m.txt)}</div>`).join('')}</div>
+      <div class="row" style="margin-top:8px"><input id="chatIn" placeholder="मैसेज लिखें…" maxlength="400" style="margin:0"><button class="btn" id="chatSend">भेजें</button></div>
+    </div>`;
+  const box = $('chatMsgs'); box.scrollTop = box.scrollHeight;
+  $('dmBack').onclick = renderMessages;
+  const send = () => {
+    const txt = $('chatIn').value.trim(); if (!txt) return;
+    $('chatIn').value = '';
+    const arr = dmThreads[uid] ||= [];
+    arr.push({ me: true, txt, at: Date.now() });
+    LS.set('sg_dm_threads', dmThreads);
+    box.insertAdjacentHTML('beforeend', `<div class="bbl me">${esc(txt)}</div>`);
+    box.scrollTop = box.scrollHeight;
+  };
+  $('chatSend').onclick = send;
+  $('chatIn').onkeydown = e => { if (e.key === 'Enter') send(); };
+}
 
 function openViewer(ids, startId, archived) {
   viewerFrom = tab;
@@ -992,7 +1116,7 @@ async function renderProfile(uid = me.id) {
     <div class="pbtns">${own
       ? '<button class="btn" data-a="edit">प्रोफ़ाइल एडिट करें</button>'
       : `<button class="btn fol ${f ? 'on' : ''}" data-a="fol" data-uid="${uid}">${f ? 'Following' : '+ Follow'}</button>`}<button class="btn" data-a="shareP">प्रोफ़ाइल शेयर करें</button></div>
-    <div class="ptabs"><button data-a="tab" data-k="mine" class="cur">${ICON.grid}<span>वीडियो</span></button><button data-a="tab" data-k="shared">${ICON.rep}<span>शेयर किए</span></button></div>
+    <div class="ptabs"><button data-a="tab" data-k="mine" class="cur">${ICON.grid}<span>वीडियो</span></button><button data-a="tab" data-k="shared">${ICON.rep}<span>शेयर किए</span></button><button data-a="tab" data-k="saved">${ICON.sav}<span>Saved</span></button></div>
     <div class="grid" id="pGrid"></div>
     ${own ? '<button class="link" data-a="logout" style="display:block;margin:18px auto 0">बाहर निकलें (Logout)</button>' : ''}`;
   setAv($('pAv'), p.avatar_url, p.username);
@@ -1006,6 +1130,10 @@ async function showPT(which, uid) {
   const COLS = 'id,video_url,media_type'; let list = [];
   if (which === 'mine') {
     list = (await sb.from('videos').select(COLS).eq('user_id', uid).eq('archived', false).order('created_at', { ascending: false })).data || [];
+  } else if (which === 'saved') {
+    const { data: sv } = await sb.from('saves').select('video_id').eq('user_id', uid).order('created_at', { ascending: false });
+    const ids = (sv || []).map(x => x.video_id);
+    if (ids.length) list = (await sb.from('videos').select(COLS).in('id', ids)).data || [];
   } else {
     const { data: sh } = await sb.from('shares').select('video_id').eq('user_id', uid).order('created_at', { ascending: false });
     const ids = (sh || []).map(x => x.video_id);
@@ -1014,7 +1142,7 @@ async function showPT(which, uid) {
   if (!$('pGrid') || profUid !== uid) return;
   box.dataset.ids = JSON.stringify(list.map(x => x.id));
   box.innerHTML = list.length ? gridHtml(list)
-    : `<p class="muted" style="grid-column:1/-1">${which === 'mine' ? 'अभी कोई पोस्ट नहीं' : 'अभी किसी की वीडियो शेयर नहीं की'}</p>`;
+    : `<p class="muted" style="grid-column:1/-1">${which === 'mine' ? 'अभी कोई पोस्ट नहीं' : which === 'saved' ? 'अभी कुछ Save नहीं किया' : 'अभी किसी की वीडियो शेयर नहीं की'}</p>`;
 }
 async function loadDash() {
   const box = $('dash'); if (!box) return;
@@ -1177,7 +1305,7 @@ function renderSet() {
   $('pg').scrollTop = 0;
 }
 function openSetItem(k) {
-  if (k === 'saved') { pgStack = []; $('pg').classList.remove('open'); goTab('saved'); return; }
+  if (k === 'saved') { pgStack = []; $('pg').classList.remove('open'); renderProfile(me.id); setTimeout(() => showPT('saved', me.id), 200); return; }
   if (!LIVE.has(k)) return toast('यह सुविधा जल्द आएगी');
   pgStack.push({ k }); renderSet();
 }
@@ -1205,7 +1333,7 @@ function setAcct() {
     <button class="btn" data-s="out" style="margin-top:12px;background:var(--panel);color:var(--ink)">बाहर निकलें (Logout)</button>`;
 }
 function setHelp() {
-  $('sBody').innerHTML = `<details><summary>वीडियो या फोटो कैसे डालें?</summary><p>ऊपर दाईं तरफ़ + दबाएँ, मोड चुनें (POST, STORY, INSTANTS, REEL), रिकॉर्ड करें या Gallery से चुनें, फिर "आगे बढ़ें" और "पोस्ट करें" दबाएँ।</p></details>
+  $('sBody').innerHTML = `<details><summary>वीडियो या फोटो कैसे डालें?</summary><p>ऊपर बाईं तरफ़ + दबाएँ, मोड चुनें (POST, STORY, INSTANTS, REEL), रिकॉर्ड करें या Gallery से चुनें, फिर "आगे बढ़ें" और "पोस्ट करें" दबाएँ।</p></details>
     <details><summary>पोस्ट हटाना या छिपाना?</summary><p>अपने वीडियो पर Manage दबाएँ। वहाँ से हटा सकते हैं, Private कर सकते हैं या Archive में रख सकते हैं।</p></details>
     <details><summary>व्यू कैसे गिने जाते हैं?</summary><p>वीडियो डेढ़ सेकंड तक स्क्रीन पर रहे तो व्यू गिना जाता है। एक यूज़र का एक वीडियो पर दिन में एक ही व्यू गिनता है।</p></details>
     <details><summary>STORY और INSTANTS कब तक दिखते हैं?</summary><p>24 घंटे तक। उसके बाद वे दिखना बंद हो जाते हैं।</p></details>
@@ -1314,7 +1442,7 @@ setMode('login');
 camSetMode('REEL');
 </script>
 <script>
-/* ===== v10/v11: सेटिंग के सभी विकल्प (Instagram की तरह काम करते हैं) ===== */
+/* ===== सेटिंग के सभी विकल्प (Instagram की तरह काम करते हैं) ===== */
 const X = { s: {}, p: {}, blocks: new Set(), mutes: new Set(), restr: new Set(), favs: new Set(), close: new Set(), ni: new Set(), pending: new Set(), unread: 0, parentLimit: 0 };
 const SDEF = { comments_who: 'everyone', mentions_who: 'everyone', limit_until: null, hidden_words: [], notif_likes: true, notif_comments: true, notif_follows: true, notif_mentions: true };
 const PDEF = { is_private: false, account_type: 'personal', category: '', contact_email: '', show_activity: true, allow_share: true, allow_download: false };
@@ -1547,7 +1675,7 @@ $('xs').addEventListener('click', async e => {
     if (key === 'mute' && !had) [...$('feed').querySelectorAll('.item')].forEach(it => { if (V[it.dataset.vid]?.user_id === uid) dropItem(it.dataset.vid); });
   }
   else if (a === 'm_block') xSheet('Block', `<p class="muted" style="margin-bottom:12px">@${esc(b.dataset.name)} को Block करें? वे आपकी पोस्ट नहीं देख पाएँगे और न आपको फ़ॉलो या कमेंट कर पाएँगे।</p><button class="btn" data-x="m_block2" data-uid="${uid}" style="background:var(--pink);color:#fff">हाँ, Block करें</button>`);
-  else if (a === 'm_block2') { if (await lAdd('block', uid)) { close(); toast('Block कर दिया'); goTab('home'); } }
+  else if (a === 'm_block2') { if (await lAdd('block', uid)) { close(); toast('Block कर दिया'); goTab('reels'); } }
   else if (a === 'm_report') xSheet('Report', REASONS.map(r => mrow('m_rep2', r[1], `data-id="${id || ''}" data-uid="${uid}" data-r="${r[0]}"`)).join(''));
   else if (a === 'm_rep2') { const { error } = await sb.from('reports').insert({ reporter_id: me.id, video_id: id || null, user_id: uid, reason: b.dataset.r }); close(); toast(error ? nice(error.message) : 'रिपोर्ट भेज दी गई, धन्यवाद'); }
   else if (a === 'xshare') { close(); try { await navigator.share({ title: 'स्टार गली', text: 'देखिए मेरी नई पोस्ट', url: b.dataset.v }); } catch (err) {} }
