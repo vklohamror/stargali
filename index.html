@@ -208,8 +208,6 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold)}
 /* क्रिएटर स्टूडियो और कमाई डैशबोर्ड */
 .dash{background:linear-gradient(135deg, var(--panel) 0%, #2B1D63 100%);border-radius:16px;padding:12px 14px;margin-bottom:12px;border:1px solid var(--gold)}
 .dash small{color:var(--muted)}.dash .big{font-size:26px;font-weight:800;line-height:1.1;color:var(--gold)}
-.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.dash-box{background:rgba(0,0,0,.25);padding:8px 10px;border-radius:10px}
 .bars{display:flex;align-items:flex-end;gap:2px;height:36px;margin:8px 0 4px}
 .bars i{flex:1;background:var(--gold);border-radius:2px;opacity:.9}
 .pbtns{display:flex;gap:10px;margin-bottom:12px}
@@ -287,7 +285,6 @@ details{border-bottom:1px solid var(--line);padding:12px 4px}summary{font-weight
 .poll-btns{display:flex;gap:10px;margin-top:10px}
 .poll-btns button{flex:1;background:var(--gold);color:var(--bg);font-weight:800;padding:8px;border-radius:10px;cursor:pointer}
 
-.loc{font-size:12.5px;margin:2px 0;color:#ffe6a3}.fr{font-size:12.5px;margin-top:4px;opacity:.95}
 .mn{color:var(--gold);font-weight:700;cursor:pointer}
 .ndot{position:relative}.ndot::after{content:'';position:absolute;top:6px;right:13px;width:9px;height:9px;border-radius:50%;background:var(--pink);border:1.5px solid #070709}
 body.tablet #app{max-width:480px;margin:0 auto;box-shadow:0 0 0 1px var(--line)}
@@ -305,7 +302,7 @@ body.hc{--muted:#EDE8FF;--line:#9A8CF0;--panel:#0B0626}
   <p id="msg"></p>
   <button class="btn" id="aBtn"></button>
   <button class="link" id="aSw"></button>
-  <small class="tag" style="opacity:.6">Star Gali Ultra Pro • v14</small>
+  <small class="tag" style="opacity:.6">Star Gali Ultra Pro • v16</small>
 </div>
 
 <div id="app" class="hide">
@@ -485,7 +482,7 @@ const ICON = {
 };
 function toast(t) {
   const e = $('toast'); e.textContent = t; e.classList.add('show');
-  clearTimeout(tt); tt = setTimeout(() => e.classList.remove('show'), 2800);
+  clearTimeout(tt); tt = setTimeout(() => e.classList.remove('show'), 2600);
 }
 function nice(m) {
   if (/invalid login/i.test(m)) return 'ईमेल या पासवर्ड गलत है';
@@ -602,12 +599,13 @@ function openStoryViewer(gIdx, iIdx = 0) {
     }, 100);
   } else {
     vid.src = item.video_url; vid.classList.remove('hide');
+    vid.muted = false;
     vid.onended = next;
     vid.ontimeupdate = () => {
       const b = $('stb_' + iIdx);
       if (b && vid.duration) b.style.width = (vid.currentTime / vid.duration * 100) + '%';
     };
-    vid.play().catch(() => {});
+    vid.play().catch(() => { vid.muted = true; vid.play().catch(() => {}); });
   }
   $('stView').onclick = e => { if (!e.target.closest('#stClose') && !e.target.closest('.poll-btns')) next(); };
 }
@@ -630,8 +628,21 @@ const io = new IntersectionObserver(es => es.forEach(e => {
   clearTimeout(it._vt);
   if (e.isIntersecting && me && it.dataset.vid) it._vt = setTimeout(() => recordView(it.dataset.vid), 1500);
   if (!v) return;
-  if (e.isIntersecting) { v.muted = muted; if (LS.get('sg_noauto', false)) it.classList.add('paused'); else { it.classList.remove('paused'); v.play().catch(() => {}); } }
-  else { v.pause(); v.currentTime = 0; }
+  if (e.isIntersecting) {
+    v.muted = muted;
+    if (LS.get('sg_noauto', false)) {
+      it.classList.add('paused');
+    } else {
+      it.classList.remove('paused');
+      v.play().catch(() => {
+        v.muted = true;
+        v.play().catch(() => {});
+      });
+    }
+  } else {
+    v.pause();
+    v.currentTime = 0;
+  }
 }), { threshold: 0.65 });
 
 const seenViews = new Set();
@@ -683,13 +694,11 @@ async function loadFeed(o = {}) {
   (lk.data || []).forEach(l => { const s = L[l.video_id] ||= { n: 0, mine: false }; s.n++; if (l.user_id === me.id) s.mine = true; });
   (cm.data || []).forEach(c => C[c.video_id] = (C[c.video_id] || 0) + 1);
 
-  // Trending मोड में सबसे ज़्यादा लाइक्स और कमेंट्स वाली पोस्ट ऊपर लाएँ
   let sortedVids = [...vids];
   if (o.trending) {
     sortedVids.sort((a, b) => ((L[b.id]?.n || 0) + (C[b.id] || 0) * 2) - ((L[a.id]?.n || 0) + (C[a.id] || 0) * 2));
   }
 
-  // स्थानीय मेटाडेटा (फ़िल्टर व म्यूज़िक)
   const localMeta = LS.get('sg_post_meta', {});
 
   feed.innerHTML = ''; V = {};
@@ -704,7 +713,7 @@ async function loadFeed(o = {}) {
     const it = document.createElement('section');
     const img = v.media_type === 'image';
     it.className = 'item' + (img ? '' : ' paused'); it.dataset.vid = v.id;
-    it.innerHTML = `${img ? `<img class="mi ${fxClass}" src="${esc(v.video_url)}" alt="">` : `<video class="${fxClass}" src="${esc(v.video_url)}" loop playsinline muted preload="${lessData() ? 'none' : 'metadata'}"></video><div class="vprog"><i></i></div>`}
+    it.innerHTML = `${img ? `<img class="mi ${fxClass}" src="${esc(v.video_url)}" alt="">` : `<video class="${fxClass}" src="${esc(v.video_url)}" loop playsinline ${muted ? 'muted' : ''} preload="${lessData() ? 'none' : 'metadata'}"></video><div class="vprog"><i></i></div>`}
       <div class="shade"></div>
       <div class="meta">
         <div class="who">
@@ -751,6 +760,7 @@ $('feed').addEventListener('click', e => {
   if (q('.fol')) return toggleFollow(q('.fol'));
   if (q('.who > b') || q('.who-av')) return openProfile(V[q('.item').dataset.vid].user_id);
   if (q('.snd')) return toggleSound();
+
   const it = q('.item'), v = it && it.querySelector('video');
   const now = Date.now();
   if (it && now - lastTap < 300) {
@@ -761,7 +771,27 @@ $('feed').addEventListener('click', e => {
     return;
   }
   lastTap = now;
-  if (v) { if (v.paused) { v.play(); it.classList.remove('paused'); } else { v.pause(); it.classList.add('paused'); } }
+
+  // सिंगल क्लिक पर तुरंत आवाज़ ऑन करना और वीडियो चलाना
+  if (v) {
+    if (muted || v.muted) {
+      muted = false;
+      document.querySelectorAll('.item video').forEach(vid => vid.muted = false);
+      document.querySelectorAll('.snd').forEach(b => b.classList.remove('off'));
+      v.muted = false;
+      v.play().catch(() => {});
+      it.classList.remove('paused');
+      toast('🔊 आवाज़ चालू');
+      return;
+    }
+    if (v.paused) {
+      v.play().catch(() => {});
+      it.classList.remove('paused');
+    } else {
+      v.pause();
+      it.classList.add('paused');
+    }
+  }
 });
 
 function sendStarGift(vidId, un) {
@@ -814,7 +844,6 @@ function recordShare(id) {
 }
 async function share(b) {
   const id = b.dataset.id;
-  // इंस्टाग्राम जैसा: दोस्त को सीधे DM में भेजें या बाहर शेयर करें
   const { data: users } = await sb.from('profiles').select('id,username').neq('id', me.id).limit(6);
   let h = `<button class="srow" data-shact="ext" data-id="${id}"><span>📲 WhatsApp / अन्य ऐप्स पर शेयर करें</span></button>
            <button class="srow" data-shact="copy" data-id="${id}"><span>🔗 लिंक कॉपी करें</span></button>`;
@@ -871,7 +900,7 @@ $('mDel').onclick = async () => {
   $('mng').classList.remove('open'); toast('वीडियो हटा दिया'); loadFeed(lastOpts);
 };
 
-/* ---------- कैमरा स्टूडियो (लाइव फ़िल्टर के साथ) ---------- */
+/* ---------- कैमरा स्टूडियो ---------- */
 const KD = { post: 'POST', story: 'STORY', instant: 'INSTANT' };
 const KIND = { POST: 'post', STORY: 'story', INSTANTS: 'instant', REEL: 'reel' };
 const MODES = {
@@ -1028,7 +1057,7 @@ $('revNext').onclick = () => {
   $('upl').classList.add('open');
 };
 
-/* ---------- पोस्ट करें (फ़िल्टर और म्यूज़िक के साथ) ---------- */
+/* ---------- पोस्ट करें ---------- */
 let selectedUpFx = 'fx-none';
 $('upFxChips').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -1057,7 +1086,6 @@ $('upBtn').onclick = async () => {
     }).select('id').single();
     if (ins.error) throw ins.error;
 
-    // फ़िल्टर और म्यूज़िक सेव करें
     if (ins.data?.id) {
       const lm = LS.get('sg_post_meta', {});
       lm[ins.data.id] = { fx: selectedUpFx, music: $('upMusic').value };
@@ -1071,7 +1099,7 @@ $('upBtn').onclick = async () => {
   b.disabled = false; b.textContent = 'अभी पोस्ट करें';
 };
 
-/* ---------- नीचे का 5-आइकन फ़ूटर मेन्यू: Home | Reels | Messages | Search | Profile ---------- */
+/* ---------- नीचे का 5-आइकन फ़ूटर मेन्यू ---------- */
 let tab = 'home', myName = '', myBio = '', myAvatar = '', viewerFrom = 'home', srchT, profUid = null, profName = '', myFull = '', myLT = '', myLU = '';
 const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
 const setAv = (el, url, name) => { el.innerHTML = url ? `<img src="${esc(url)}" alt="">` : esc((name?.[0] || '★').toUpperCase()); };
@@ -1228,7 +1256,7 @@ $('pg').onclick = async e => {
   const a = e.target.closest('[data-a]'); if (!a) return;
   const k = a.dataset.a;
   if (k === 'edit') openEdit(); else if (k === 'shareP') shareProfile(profName);
-  else if (k === 'logout') sb.auth.signOut(); else if (k === 'tab') showPT(a.dataset.k, profUid);
+  else if (k === 'tab') showPT(a.dataset.k, profUid);
   else if (k === 'fol') toggleFollow(a); else if (k === 'menu') openSettings();
 };
 
@@ -1303,8 +1331,7 @@ async function renderProfile(uid = me.id) {
       ? '<button class="btn" data-a="edit">प्रोफ़ाइल एडिट करें</button>'
       : `<button class="btn fol ${f ? 'on' : ''}" data-a="fol" data-uid="${uid}">${f ? 'Following' : '+ Follow'}</button>`}<button class="btn" data-a="shareP">प्रोफ़ाइल शेयर करें</button></div>
     <div class="ptabs"><button data-a="tab" data-k="mine" class="cur">${ICON.grid}<span>वीडियो</span></button><button data-a="tab" data-k="shared">${ICON.rep}<span>शेयर किए</span></button><button data-a="tab" data-k="saved">${ICON.sav}<span>Saved</span></button></div>
-    <div class="grid" id="pGrid"></div>
-    ${own ? '<button class="link" data-a="logout" style="display:block;margin:18px auto 0">बाहर निकलें (Logout)</button>' : ''}`;
+    <div class="grid" id="pGrid"></div>`;
   setAv($('pAv'), p.avatar_url, p.username);
   if (own) { myName = p.username; myFull = p.full_name || ''; myLT = p.link_title || ''; myLU = p.link_url || ''; myBio = p.bio || ''; myAvatar = p.avatar_url || ''; paintMe(); loadDash(); }
   showPT('mine', uid);
@@ -1498,7 +1525,8 @@ function openSetItem(k) {
 }
 function setMenu() {
   $('sBody').innerHTML = SM.map(([h, items]) => `<div class="sec">${h}</div>` + items.map(([k, t]) =>
-    `<button class="srow" data-s="go" data-k="${k}"><span>${t}</span><span>›</span></button>`).join('')).join('');
+    `<button class="srow" data-s="go" data-k="${k}"><span>${t}</span><span>›</span></button>`).join('')).join('')
+    + `<button class="btn" data-s="out" style="margin-top:24px;background:var(--pink);color:#fff">बाहर निकलें (Logout)</button>`;
 }
 async function setNotif() {
   $('sBody').innerHTML = '<p class="muted">लोड हो रहा है…</p>';
@@ -1529,7 +1557,7 @@ function setAcct() {
 }
 function setHelp() {
   $('sBody').innerHTML = `<details><summary>वीडियो या फोटो कैसे डालें?</summary><p>ऊपर दाईं तरफ़ + दबाएँ, मोड चुनें (POST, STORY, INSTANTS, REEL), रिकॉर्ड करें या Gallery से चुनें, फ़िल्टर व म्यूज़िक लगाएँ और "अभी पोस्ट करें" दबाएँ।</p></details>
-    <details><summary>स्टार पॉइंट्स और कमाई कैसे काम करती है?</summary><p>आपके वीडियो पर मिलने वाले व्यूज और दर्शकों के Super Star गिफ्ट्स से आपके स्टार पॉइंट्स बढ़ते हैं।</p></details>
+    <details><summary>आवाज़ कैसे चालू करें?</summary><p>किसी भी वीडियो पर एक बार टैप करने से आवाज़ तुरंत चालू हो जाती है।</p></details>
     <details><summary>STORY और INSTANTS कब तक दिखते हैं?</summary><p>24 घंटे तक। उसके बाद वे अपने-आप हट जाते हैं।</p></details>`;
 }
 function setPc() {
