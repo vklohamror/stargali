@@ -3,8 +3,8 @@
   "short_name": "स्टार गली",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0F0A24",
-  "theme_color": "#FFB627",
+"background_color": "#0F0A24",
+"theme_color": "#0F0A24"
   "orientation": "portrait",
   "icons": [
     {
