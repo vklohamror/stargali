@@ -5,10 +5,8 @@
 <title>स्टार गली • Star Gali</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0F0A24">
-  <link rel="manifest" href="manifest.json">
+<link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="logo-192.png">
-
-
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -139,6 +137,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold)}
 .snd.off::after{content:'';position:absolute;left:10px;top:12px;width:28px;height:3px;background:#fff;transform:rotate(45deg);box-shadow:0 0 0 1.5px #000}
 
 .empty{height:70dvh;display:grid;place-items:center;text-align:center;color:var(--muted);padding:30px;font-size:17px}
+.feed-more-msg{text-align:center;padding:18px;color:var(--muted);font-size:14px}
 
 /* बॉटम शीट पैनल */
 .panel{position:fixed;inset:0;z-index:20;display:none;align-items:flex-end;background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
@@ -327,7 +326,7 @@ body.hc{--muted:#EDE8FF;--line:#9A8CF0;--panel:#0B0626}
   <p id="msg"></p>
   <button class="btn" id="aBtn"></button>
   <button class="link" id="aSw"></button>
-  <small class="tag" style="opacity:.6">Star Gali Ultra Pro • v15</small>
+  <small class="tag" style="opacity:.6">Star Gali Ultra Pro • v16</small>
 </div>
 
 <div id="app" class="hide">
@@ -493,6 +492,52 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tags = s => esc(s).replace(/#[\p{L}\p{N}_]+/gu, '<span class="ht">$&</span>');
 let me = null, muted = true, mode = 'login', curVid = null, shownUid = null, tt, lastTap = 0, V = {}, myF = new Set();
+
+/* ---------- Cursor Pagination और Block/Report स्टेट ---------- */
+let feedCursor = null;
+let feedLoading = false;
+let feedHasMore = true;
+const FEED_LIMIT = 10;
+
+async function loadBlockedIds() {
+  if (!me?.id) return [];
+  try {
+    const { data, error } = await sb.from('blocks').select('blocked_id').eq('blocker_id', me.id);
+    if (error) return [];
+    return (data || []).map(r => r.blocked_id);
+  } catch (e) {
+    return [];
+  }
+}
+
+async function reportItem(targetType, targetId) {
+  if (!me?.id) return toast('पहले लॉगिन करें');
+  const reason = prompt('रिपोर्ट का कारण लिखें (जैसे: स्पैम, गलत कंटेंट, कॉपीराइट):');
+  if (!reason || !reason.trim()) return;
+  const { error } = await sb.from('reports').insert({
+    reporter_id: me.id,
+    target_type: targetType,
+    target_id: String(targetId),
+    reason: reason.trim()
+  });
+  if (error) toast('रिपोर्ट भेजने में दिक्कत आई');
+  else toast('रिपोर्ट दर्ज हो गई, धन्यवाद।');
+}
+
+async function blockUser(targetUserId) {
+  if (!me?.id) return toast('पहले लॉगिन करें');
+  if (targetUserId === me.id) return;
+  if (!confirm('क्या आप इस यूज़र को ब्लॉक करना चाहते हैं?')) return;
+  const { error } = await sb.from('blocks').upsert({
+    blocker_id: me.id,
+    blocked_id: targetUserId
+  });
+  if (error) toast('ब्लॉक करने में दिक्कत आई');
+  else {
+    toast('यूज़र ब्लॉक हो गया। अब इसकी पोस्ट नहीं दिखेंगी।');
+    loadFeed(lastOpts, false);
+  }
+}
 
 const P = d => `<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;
 const ICON = {
@@ -772,7 +817,7 @@ function closeStoryViewer() {
 }
 $('stClose').onclick = closeStoryViewer;
 
-/* ---------- फ़ीड (Home / Reels / Trending / Friends) ---------- */
+/* ---------- फ़ीड (Home / Reels / Trending / Friends) + Cursor Pagination ---------- */
 let feedMode = 'all';
 $('feedFilterTabs').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -808,39 +853,82 @@ function recordView(id) {
   if (!me || seenViews.has(id)) return; seenViews.add(id);
   sb.from('views').upsert({ video_id: id, viewer_id: me.id }, { onConflict: 'video_id,viewer_id,day', ignoreDuplicates: true }).then(() => {});
 }
-let lastOpts = {};
-async function loadFeed(o = {}) {
-  lastOpts = o;
-  if (tab === 'home') loadStoriesBar();
-  const feed = $('feed');
-  feed.innerHTML = '<div class="empty">लोड हो रहा है…</div>';
 
-  try {
-    const fl = await sb.from('follows').select('following_id').eq('follower_id', me.id).eq('status', 'accepted');
-    myF = new Set((fl.data || []).map(x => x.following_id));
-  } catch (e) {}
+let lastOpts = {};
+async function loadFeed(o = {}, append = false) {
+  if (feedLoading || (append && !feedHasMore)) return;
+  feedLoading = true;
+  lastOpts = o;
+
+  const feed = $('feed');
+  if (!append) {
+    feedCursor = null;
+    feedHasMore = true;
+    V = {};
+    if (tab === 'home') loadStoriesBar();
+    feed.innerHTML = '<div class="empty">लोड हो रहा है…</div>';
+    try {
+      const fl = await sb.from('follows').select('following_id').eq('follower_id', me.id).eq('status', 'accepted');
+      myF = new Set((fl.data || []).map(x => x.following_id));
+    } catch (e) {}
+  }
+
+  const blockedIds = await loadBlockedIds();
 
   let q = sb.from('videos')
-    .select('id,video_url,caption,user_id,is_public,archived,media_type,kind,profiles!videos_user_id_fkey(username,avatar_url)')
-    .order('created_at', { ascending: false }).limit(40);
+    .select('id,video_url,caption,user_id,is_public,archived,media_type,kind,created_at,profiles!videos_user_id_fkey(username,avatar_url)')
+    .order('created_at', { ascending: false })
+    .limit(o.ids ? 40 : FEED_LIMIT);
 
   if (o.friendsOnly) {
     const fList = [...myF];
-    if (!fList.length) { feed.innerHTML = '<div class="empty">अभी आपने किसी को Follow नहीं किया है।<br>Reels में जाकर लोगों को Follow करें।</div>'; return; }
+    if (!fList.length) {
+      feedLoading = false;
+      feedHasMore = false;
+      if (!append) feed.innerHTML = '<div class="empty">अभी आपने किसी को Follow नहीं किया है।<br>Reels में जाकर लोगों को Follow करें।</div>';
+      return;
+    }
     q = q.in('user_id', fList);
   }
   if (o.saved) {
     const r = await sb.from('saves').select('video_id').eq('user_id', me.id);
     const sids = (r.data || []).map(x => x.video_id);
-    if (!sids.length) { feed.innerHTML = '<div class="empty">अभी कुछ Save नहीं किया।<br>वीडियो पर Save दबाकर यहाँ रखें।</div>'; return; }
+    if (!sids.length) {
+      feedLoading = false;
+      feedHasMore = false;
+      if (!append) feed.innerHTML = '<div class="empty">अभी कुछ Save नहीं किया।<br>वीडियो पर Save दबाकर यहाँ रखें।</div>';
+      return;
+    }
     q = q.in('id', sids);
   }
   if (o.ids) q = q.in('id', o.ids);
   if (!o.archived) q = q.eq('archived', false);
 
+  // Cursor Pagination: पिछली आखिरी पोस्ट से पुरानी पोस्ट लाओ
+  if (append && feedCursor && !o.ids) {
+    q = q.lt('created_at', feedCursor);
+  }
+
+  // ब्लॉक किए गए यूज़र्स की पोस्ट छिपाओ
+  if (blockedIds.length > 0 && !o.ids) {
+    q = q.not('user_id', 'in', `(${blockedIds.join(',')})`);
+  }
+
   const { data: vids, error } = await q;
-  if (error) { feed.innerHTML = `<div class="empty">${esc(error.message)}</div>`; return; }
-  if (!vids || !vids.length) { feed.innerHTML = '<div class="empty">अभी कोई पोस्ट नहीं है।<br>ऊपर + दबाकर पहला वीडियो या फोटो डालें।</div>'; return; }
+  feedLoading = false;
+
+  if (error) {
+    if (!append) feed.innerHTML = `<div class="empty">${esc(error.message)}</div>`;
+    return;
+  }
+  if (!vids || !vids.length) {
+    feedHasMore = false;
+    if (!append) feed.innerHTML = '<div class="empty">अभी कोई पोस्ट नहीं है।<br>ऊपर + दबाकर पहला वीडियो या फोटो डालें।</div>';
+    return;
+  }
+
+  if (o.ids || vids.length < FEED_LIMIT) feedHasMore = false;
+  feedCursor = vids[vids.length - 1].created_at;
 
   const ids = vids.map(v => v.id);
   const [lk, cm, sv] = await Promise.all([
@@ -859,7 +947,7 @@ async function loadFeed(o = {}) {
 
   const localMeta = LS.get('sg_post_meta', {});
 
-  feed.innerHTML = ''; V = {};
+  if (!append) feed.innerHTML = '';
   sortedVids.forEach(v => {
     V[v.id] = v;
     const s = L[v.id] || { n: 0, mine: false }, own = v.user_id === me.id, un = v.profiles?.username || 'star', av = v.profiles?.avatar_url || '', f = myF.has(v.user_id);
@@ -901,8 +989,17 @@ async function loadFeed(o = {}) {
     }
     feed.appendChild(it); io.observe(it);
   });
-  if (o.startId) feed.querySelector(`[data-vid="${o.startId}"]`)?.scrollIntoView({ block: 'start' });
+  if (!append && o.startId) feed.querySelector(`[data-vid="${o.startId}"]`)?.scrollIntoView({ block: 'start' });
 }
+
+// स्क्रॉल करने पर अपने-आप पुरानी पोस्ट लोड हों (Infinite Cursor Scroll)
+$('feed').addEventListener('scroll', () => {
+  const f = $('feed');
+  if (!feedHasMore || feedLoading || lastOpts.ids) return;
+  if (f.scrollTop + f.clientHeight >= f.scrollHeight - 400) {
+    loadFeed(lastOpts, true);
+  }
+}, { passive: true });
 
 let triedFs = false;
 $('feed').addEventListener('click', e => {
@@ -928,7 +1025,6 @@ $('feed').addEventListener('click', e => {
     return;
   }
   lastTap = now;
-  // सिंगल क्लिक पर तुरंत आवाज़ ऑन करना और वीडियो चलाना
   if (v) {
     if (muted || v.muted) {
       muted = false;
@@ -1042,13 +1138,13 @@ $('mArc').onclick = () => { mArcd = !mArcd; $('mArc').textContent = arcTxt(); };
 $('mSave').onclick = async () => {
   const { error } = await sb.from('videos').update({ caption: $('mCap').value.trim(), is_public: mPub, archived: mArcd }).eq('id', mId);
   if (error) return toast(nice(error.message));
-  $('mng').classList.remove('open'); toast('बदलाव सेव हो गए'); loadFeed(lastOpts);
+  $('mng').classList.remove('open'); toast('बदलाव सेव हो गए'); loadFeed(lastOpts, false);
 };
 $('mDel').onclick = async () => {
   if (!delArm) { delArm = true; $('mDel').textContent = 'पक्का हटाना है? दोबारा दबाएँ'; return; }
   const { error } = await sb.from('videos').delete().eq('id', mId);
   if (error) return toast(nice(error.message));
-  $('mng').classList.remove('open'); toast('वीडियो हटा दिया'); loadFeed(lastOpts);
+  $('mng').classList.remove('open'); toast('वीडियो हटा दिया'); loadFeed(lastOpts, false);
 };
 
 /* ---------- कैमरा स्टूडियो (लाइव फ़िल्टर के साथ) ---------- */
@@ -1278,7 +1374,7 @@ function goTab(t) {
   else if (t === 'search') renderSearch();
   else if (t === 'messages') renderMessages();
   else if (t === 'profile') renderProfile();
-  else loadFeed(t === 'reels' ? (feedMode === 'friends' ? { friendsOnly: true } : feedMode === 'trending' ? { trending: true } : {}) : {});
+  else loadFeed(t === 'reels' ? (feedMode === 'friends' ? { friendsOnly: true } : feedMode === 'trending' ? { trending: true } : {}) : {}, false);
 }
 $('nav').onclick = e => { const b = e.target.closest('button'); if (b) goTab(b.dataset.t); };
 $('topNotif').onclick = () => { viewerFrom = tab; pgStack = [{ k: 'notif' }]; $('pg').classList.remove('hide'); $('pg').classList.add('open'); $('topHeader').classList.add('hide'); renderSet(); };
@@ -1339,13 +1435,17 @@ function openChatRoom(uid, un, av) {
   $('chatIn').onkeydown = e => { if (e.key === 'Enter') send(); };
 }
 
-/* ---------- More और Share शीट ---------- */
+/* ---------- More और Share शीट (Report & Block के साथ) ---------- */
 function openMore(id) {
   const v = V[id]; if (!v) return;
   const own = v.user_id === me.id;
   let h = `<button class="srow" data-mact="copy" data-id="${id}"><span>🔗 लिंक कॉपी करें</span></button>`;
   if (own) h += `<button class="srow" data-mact="mng" data-id="${id}"><span>⚙️ पोस्ट मैनेज / एडिट करें</span></button>`;
   h += `<button class="srow" data-mact="prof" data-uid="${v.user_id}"><span>👤 क्रिएटर की प्रोफ़ाइल देखें</span></button>`;
+  if (!own) {
+    h += `<button class="srow" data-mact="report" data-id="${id}"><span>🚩 रिपोर्ट करें</span></button>`;
+    h += `<button class="srow" data-mact="block" data-uid="${v.user_id}" style="color:var(--pink)"><span>🚫 इस यूज़र को ब्लॉक करें</span></button>`;
+  }
   $('xsT').textContent = 'विकल्प'; $('xsB').innerHTML = h; $('xs').classList.add('open');
 }
 $('xs').addEventListener('click', async e => {
@@ -1355,6 +1455,8 @@ $('xs').addEventListener('click', async e => {
     if (act === 'copy' && V[b.dataset.id]) copyLink(V[b.dataset.id].video_url);
     else if (act === 'mng') openManage(b.dataset.id);
     else if (act === 'prof') openProfile(b.dataset.uid);
+    else if (act === 'report') reportItem('video', b.dataset.id);
+    else if (act === 'block') blockUser(b.dataset.uid);
     return;
   }
   const sbBtn = e.target.closest('[data-shact]');
@@ -1378,7 +1480,7 @@ $('xs').addEventListener('click', async e => {
 function openViewer(ids, startId, archived) {
   viewerFrom = tab;
   $('pg').classList.add('hide'); $('feed').classList.remove('hide'); $('feed').classList.remove('home-mode'); $('topHeader').classList.add('hide');
-  $('feed').classList.add('open'); loadFeed({ ids, startId, archived });
+  $('feed').classList.add('open'); loadFeed({ ids, startId, archived }, false);
 }
 function closeViewer() {
   $('feed').classList.remove('open');
